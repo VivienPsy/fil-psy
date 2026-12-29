@@ -44,6 +44,15 @@ def figure(slug):
     return f'<div class="figure" aria-hidden="true"><svg viewBox="0 0 200 200">{FIGURES.get(slug, FIGURES["social"])}</svg></div>'
 
 
+# Placé dans l'en-tête de page pour appliquer le bon mode avant l'affichage.
+THEME = """<script>{const r=document.documentElement,lire=()=>{try{return localStorage.getItem('theme')}catch{return null}};
+r.dataset.theme=lire()||r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+addEventListener('click',e=>{if(!e.target.closest('.theme'))return;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';
+try{localStorage.setItem('theme',r.dataset.theme)}catch{}})}</script>"""
+
+BOUTON_THEME = """<button class="theme" type="button"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path class="lune" d="M20 14.5A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z" stroke-linejoin="round"/><g class="soleil"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></g></svg><span class="lune">Mode sombre</span><span class="soleil">Mode clair</span></button>"""
+
+
 class Rendu:
     """Produit les pages. `lien(cle)` donne l'adresse d'une page depuis la page en cours."""
 
@@ -61,7 +70,7 @@ class Rendu:
     def cadre(self, contenu, actif=""):
         c = self.c
         return f"""<a class="saut" href="#contenu">Aller au contenu</a>
-<header><div class="large"><a class="nom" href="{self.lien('accueil')}">{escape(c['nom'])}</a><p class="devise">{escape(c['devise'])}</p></div></header>
+<header><div class="large"><a class="nom" href="{self.lien('accueil')}">{escape(c['nom'])}</a><p class="devise">{escape(c['devise'])}</p>{BOUTON_THEME}</div></header>
 {self.nav(actif)}
 <main id="contenu" class="large">{contenu}</main>
 <footer><div class="large"><p>Articles rédigés automatiquement par une IA à partir des résumés publiés sur PubMed. Ils informent et ne remplacent pas l'avis d'un professionnel de santé.</p><nav aria-label="Informations"><a class="lien" href="{self.lien('a-propos')}">Comment ce site est fait</a>{self.lien_flux()}</nav></div></footer>"""
@@ -174,7 +183,7 @@ def construire(config, articles, sortie, url_site=""):
 <title>{escape(titre)}</title><meta name="description" content="{escape(description)}">
 <meta property="og:title" content="{escape(titre)}"><meta property="og:description" content="{escape(description)}">{canon}
 <link rel="alternate" type="application/rss+xml" title="{escape(config['nom'])}" href="{prefixe[0]}flux.xml">
-<link rel="stylesheet" href="{prefixe[0]}style.css"></head><body>
+<link rel="stylesheet" href="{prefixe[0]}style.css">{THEME}</head><body>
 {rendu()}
 </body></html>
 """
@@ -233,7 +242,7 @@ def apercu(config, articles, sortie):
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(config['nom'])}</title>
 <meta name="claude:search" content="Aperçu d'un site français d'actualités en psychologie : mini articles rédigés depuis des résumés PubMed, classés par rubrique, avec un lien vers chaque étude. Mise en page de journal, tons sable.">
-<style>{css}</style></head><body><div id="page">{vues['accueil']}</div>
+<style>{css}</style>{THEME}</head><body><div id="page">{vues['accueil']}</div>
 <script type="application/json" id="vues">{donnees}</script>
 <script>{{const v=JSON.parse(document.getElementById('vues').textContent),p=document.getElementById('page');
 const montrer=()=>{{p.innerHTML=v[location.hash.slice(1)]||v.accueil;scrollTo(0,0);p.querySelector('nav [aria-current]')?.scrollIntoView({{inline:'center',block:'nearest'}})}};
