@@ -1,0 +1,34 @@
+{
+ "pmid": "43244743",
+ "titre_original": "Effects of an Artificial Intelligence Chatbot that Integrates Cognitive Behavioral Therapy on Burnout and Stress Responses Among Registered Nurses and Nursing Assistants: A Randomized Controlled Trial",
+ "revue": "J Nurs Manag",
+ "revue_complete": "Journal of nursing management",
+ "auteurs": [
+  "Han JH",
+  "Baek G",
+  "Cha C"
+ ],
+ "types": [
+  "Journal Article",
+  "Randomized Controlled Trial"
+ ],
+ "langue": "eng",
+ "date_pubmed": "2026-12-28",
+ "doi": "10.1155/jonm/9214421",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/43244743/",
+ "rubrique": "travail",
+ "type_etude": "essai randomisé",
+ "titre": "Un chatbot inspiré des TCC réduit l'épuisement de soignants en 4 semaines",
+ "chapo": "Testé auprès d'infirmiers et d'aides-soignants, un agent conversationnel a fait mieux que des documents en ligne sur l'épuisement professionnel et certaines réactions de stress.",
+ "paragraphes": [
+  "L'essai a réuni 74 infirmiers et 40 aides-soignants entre février et juin 2026. Dans chaque métier, un tirage au sort a réparti les participants en deux groupes. Le premier a utilisé pendant 4 semaines un chatbot associant communication thérapeutique et thérapie cognitive et comportementale (TCC). Le second a reçu des documents en ligne sur la gestion de l'épuisement.",
+  "L'épuisement a évolué différemment selon le groupe, dans les deux métiers et dans toutes ses dimensions. Une différence apparaît aussi pour le stress global et pour la dépression. Les manifestations physiques du stress ne se distinguent que chez les aides-soignants. Les auteurs jugent les réponses du chatbot pertinentes dans l'ensemble et le voient comme un appui complémentaire."
+ ],
+ "a_retenir": [
+  "L'effet est observé chez les infirmiers comme chez les aides-soignants.",
+  "Le chatbot est présenté comme un complément, pas comme un remplaçant.",
+  "On ignore si le bénéfice dure au-delà de 4 semaines."
+ ],
+ "limites": "L'échantillon est réduit et le suivi court. Les auteurs demandent des études plus larges et plus longues pour savoir si les effets se maintiennent.",
+ "ajoute_le": "2026-12-29"
+}

@@ -1,0 +1,111 @@
+"""Collecte des nouveaux articles sur PubMed par l'API officielle E-utilities."""
+import json
+import os
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+
+from .texte import propre
+
+BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
+# Types de publication sans résultat nouveau, ou retirés : jamais publiés.
+EXCLUS = {"Editorial", "Comment", "Letter", "Published Erratum", "Retracted Publication",
+          "Retraction of Publication", "Case Reports", "News", "Clinical Trial Protocol",
+          "Expression of Concern", "Preprint"}
+POIDS = {"Meta-Analysis": 4, "Systematic Review": 2, "Randomized Controlled Trial": 3,
+         "Multicenter Study": 1, "Review": 1}
+
+
+def _appel(outil, **params):
+    params.update(db="pubmed", tool="fil-psy")
+    if os.environ.get("NCBI_API_KEY"):
+        params["api_key"] = os.environ["NCBI_API_KEY"]
+    donnees = urllib.parse.urlencode(params).encode()
+    for essai in range(4):
+        time.sleep(0.4)  # la règle du NCBI est de 3 requêtes par seconde au plus
+        try:
+            with urllib.request.urlopen(BASE + outil, donnees, timeout=60) as r:
+                return r.read()
+        except (urllib.error.URLError, TimeoutError) as e:
+            code = getattr(e, "code", None)
+            if essai == 3 or (code and code < 500 and code != 429):
+                raise
+            time.sleep(3 * 2 ** essai)
+
+
+def chercher(requete, jours, maximum=60):
+    terme = f"{requete} AND hasabstract NOT (mice[ti] OR rats[ti] OR rat[ti] OR mouse[ti])"
+    rep = json.loads(_appel("esearch.fcgi", term=terme, datetype="edat", reldate=jours,
+                            retmax=maximum, retmode="json", sort="relevance"))
+    return rep["esearchresult"].get("idlist", [])
+
+
+def _texte(noeud):
+    return propre("".join(noeud.itertext())) if noeud is not None else ""
+
+
+def lire(xml):
+    """Transforme la réponse XML d'efetch en liste d'articles."""
+    articles = []
+    for pa in ET.fromstring(xml).iter("PubmedArticle"):
+        cit = pa.find("MedlineCitation")
+        art = cit.find("Article")
+        sections = []
+        for a in art.findall("Abstract/AbstractText"):
+            etiquette = propre(a.get("Label", ""))
+            sections.append((etiquette + ": " if etiquette else "") + _texte(a))
+        auteurs = []
+        for a in art.findall("AuthorList/Author"):
+            nom = _texte(a.find("LastName")) or _texte(a.find("CollectiveName"))
+            if nom:
+                auteurs.append(" ".join(x for x in (nom, _texte(a.find("Initials"))) if x))
+        entree = pa.find("PubmedData/History/PubMedPubDate[@PubStatus='entrez']")
+        date = "-".join(_texte(entree.find(k)).zfill(2) for k in ("Year", "Month", "Day")) if entree is not None else ""
+        doi = next((_texte(i) for i in pa.findall("PubmedData/ArticleIdList/ArticleId") if i.get("IdType") == "doi"), "")
+        pmid = _texte(cit.find("PMID"))
+        articles.append({
+            "pmid": pmid,
+            "titre_original": _texte(art.find("ArticleTitle")).rstrip("."),
+            "revue": _texte(art.find("Journal/ISOAbbreviation")) or _texte(art.find("Journal/Title")),
+            "revue_complete": _texte(art.find("Journal/Title")),
+            "auteurs": auteurs,
+            "types": [_texte(t) for t in art.findall("PublicationTypeList/PublicationType")],
+            "langue": _texte(art.find("Language")),
+            "date_pubmed": date,
+            "doi": doi,
+            "url": f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/",
+            "resume": "\n".join(sections),
+        })
+    return articles
+
+
+def score(article, revues):
+    if EXCLUS & set(article["types"]) or len(article["resume"]) < 700:
+        return -1
+    points = max((POIDS.get(t, 0) for t in article["types"]), default=0)
+    titre = article["titre_original"].lower()
+    if not points and ("meta-analysis" in titre or "systematic review" in titre):
+        points = 4 if "meta-analysis" in titre else 2
+    if "protocol" in titre:
+        return -1
+    nom = article["revue_complete"].lower()
+    if any(nom == r or nom.startswith(r + " (") or nom.startswith(r + " :") for r in revues):
+        points += 5
+    return points
+
+
+def collecter(config, deja_vus):
+    """Choisit les meilleurs nouveaux articles de chaque rubrique, avec des remplaçants."""
+    revues = [r.lower() for r in config["revues_privilegiees"]]
+    choisis, pris = {}, set(deja_vus)
+    for rub in config["rubriques"]:
+        ids = [i for i in chercher(rub["requete"], config["jours_de_recherche"]) if i not in pris]
+        lot = lire(_appel("efetch.fcgi", id=",".join(ids), retmode="xml")) if ids else []
+        notes = [(score(a, revues), -rang, a) for rang, a in enumerate(lot)]
+        notes = sorted((n for n in notes if n[0] >= 0), key=lambda n: n[:2], reverse=True)
+        retenus = [a for _, _, a in notes[: config["articles_par_rubrique"] * 3]]
+        pris.update(a["pmid"] for a in retenus)
+        choisis[rub["slug"]] = retenus
+    return choisis

@@ -1,0 +1,41 @@
+{
+ "pmid": "43227012",
+ "titre_original": "Mechanisms of the Link Between Social Media Use and Nicotine Vaping Among Young Adults: Randomized Controlled Trial",
+ "revue": "J Med Internet Res",
+ "revue_complete": "Journal of medical Internet research",
+ "auteurs": [
+  "Vogel EA",
+  "Prochaska JJ",
+  "Romm KF",
+  "Frank-Pearce SG",
+  "Barrington-Trimis JL",
+  "Bluthenthal RN",
+  "Henry RD",
+  "Odimayo I",
+  "Das M",
+  "Cohn AM"
+ ],
+ "types": [
+  "Journal Article",
+  "Randomized Controlled Trial"
+ ],
+ "langue": "eng",
+ "date_pubmed": "2026-12-22",
+ "doi": "10.2196/93441",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/43227012/",
+ "rubrique": "social",
+ "type_etude": "essai randomisé",
+ "titre": "Réduire les réseaux sociaux n'a pas fait baisser le vapotage de jeunes adultes",
+ "chapo": "Un essai mené aux États-Unis ne trouve pas d'effet sur le vapotage. Mais les participants ont rarement réussi à réduire leur temps d'écran.",
+ "paragraphes": [
+  "Les jeunes adultes qui passent beaucoup de temps sur les réseaux sociaux vapotent davantage, sans que l'on sache pourquoi. Pour tester ce lien, des chercheurs ont recruté 206 personnes de 18 à 25 ans qui vapotaient de la nicotine, mais pas tous les jours. Pendant 12 semaines, la moitié devait réduire son usage des réseaux, avec 10 dollars pour chaque semaine d'objectif atteint. L'autre continuait comme d'habitude et recevait la même somme pour déclarer son temps passé.",
+  "Le nombre de jours de vapotage n'a pas évolué différemment entre les deux groupes. Les chercheurs n'ont pas non plus trouvé de lien indirect passant par les contenus sur le vapotage, la comparaison avec les autres, l'anxiété, la dépression ou le stress. L'objectif de réduction n'a toutefois été atteint que 2,6 semaines sur 12 en moyenne."
+ ],
+ "a_retenir": [
+  "Aucun effet de la réduction des réseaux sociaux n'est démontré.",
+  "La consigne a été peu suivie, même avec une récompense.",
+  "L'essai ne permet donc pas d'écarter tout lien."
+ ],
+ "limites": "La faible adhésion à la consigne limite la portée du résultat. Les participants savaient à quel groupe ils appartenaient et déclaraient eux-mêmes leur vapotage.",
+ "ajoute_le": "2026-12-29"
+}

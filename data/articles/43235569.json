@@ -1,0 +1,41 @@
+{
+ "pmid": "43235569",
+ "titre_original": "Self-Directed and Minimally Guided Versus Provider-Delivered Cognitive Behavioral Therapy for Chronic Noncancer Pain: A GRADE-Guided Systematic Review and Meta-Analysis",
+ "revue": "Clin J Pain",
+ "revue_complete": "The Clinical journal of pain",
+ "auteurs": [
+  "Alharran AM",
+  "Alyahya SA",
+  "Oqlah MD",
+  "AlKhezi FA",
+  "Sefen P",
+  "Kankouni E",
+  "Taqi B",
+  "Mohammad A",
+  "Alyafei MSNA",
+  "Alharran YM",
+  "Kamel C"
+ ],
+ "types": [
+  "Journal Article"
+ ],
+ "langue": "eng",
+ "date_pubmed": "2026-12-24",
+ "doi": "10.1097/AJP.0000000000001431",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/43235569/",
+ "rubrique": "psychotherapies",
+ "type_etude": "méta-analyse",
+ "titre": "Douleur chronique : la TCC en autonomie ne montre pas d'écart net avec un praticien",
+ "chapo": "Suivre une thérapie cognitive et comportementale seul ou presque donnerait des résultats comparables à un suivi par un professionnel. Six essais seulement permettent d'en juger.",
+ "paragraphes": [
+  "La thérapie cognitive et comportementale (TCC) aide les personnes qui vivent avec une douleur chronique, mais les praticiens formés manquent. Les auteurs ont donc rassemblé les essais randomisés comparant une TCC suivie en autonomie, ou avec un accompagnement minimal, à une TCC menée par un professionnel, chez des adultes dont la douleur n'est pas liée à un cancer.",
+  "Les six essais retenus ne montrent pas de différence significative sur la gêne causée par la douleur, le handicap ou la tendance à dramatiser la douleur. La part de patients nettement améliorés est comparable, tout comme celle des patients qui vont au bout du programme. Les auteurs précisent que cela ne suffit pas à déclarer les deux formules équivalentes."
+ ],
+ "a_retenir": [
+  "Aucune différence significative n'apparaît entre les deux formules.",
+  "Absence de différence prouvée ne veut pas dire équivalence prouvée.",
+  "Des essais plus grands et plus longs sont nécessaires."
+ ],
+ "limites": "Les essais sont peu nombreux et leurs résultats très variables. Le niveau de certitude va de très faible à modéré selon les critères.",
+ "ajoute_le": "2026-12-29"
+}

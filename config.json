@@ -1,0 +1,35 @@
+{
+  "nom": "Le Fil Psy",
+  "devise": "La recherche en psychologie, résumée en français chaque jour",
+  "articles_par_rubrique": 1,
+  "jours_de_recherche": 7,
+  "modele": "claude-opus-5-6",
+  "revues_privilegiees": [
+    "JAMA Psychiatry", "Lancet Psychiatry", "World Psychiatry", "Nature Human Behaviour",
+    "Psychological Science", "Psychological Bulletin", "Psychological Medicine",
+    "American Psychologist", "Journal of Personality and Social Psychology",
+    "Child Development", "Developmental Science", "Journal of Applied Psychology",
+    "Cognition", "Clinical Psychology Review", "Behaviour Research and Therapy",
+    "Journal of Consulting and Clinical Psychology", "Psychotherapy and Psychosomatics",
+    "Nature Reviews Psychology", "Emotion", "Neuropsychologia", "Cortex",
+    "Health Psychology", "Sleep", "Addiction"
+  ],
+  "rubriques": [
+    {"slug": "sante-mentale", "nom": "Santé mentale", "resume": "Dépression, anxiété, troubles psychiques",
+     "requete": "(depression[ti] OR depressive[ti] OR anxiety[ti] OR PTSD[ti] OR \"bipolar disorder\"[ti] OR schizophrenia[ti] OR \"eating disorders\"[ti] OR \"mental health\"[ti] OR suicidal[ti])"},
+    {"slug": "psychotherapies", "nom": "Psychothérapies", "resume": "Ce qui soigne, pour qui et comment",
+     "requete": "(psychotherapy[ti] OR \"cognitive behavioral therapy\"[ti] OR \"cognitive behavioural therapy\"[ti] OR \"exposure therapy\"[ti] OR \"psychological intervention\"[ti] OR \"psychological treatment\"[ti] OR \"mindfulness-based\"[ti] OR EMDR[ti])"},
+    {"slug": "cognition", "nom": "Cognition", "resume": "Mémoire, attention, langage, décision",
+     "requete": "(\"working memory\"[ti] OR \"episodic memory\"[ti] OR attention[ti] OR \"decision making\"[ti] OR \"decision-making\"[ti] OR reasoning[ti] OR metacognition[ti] OR perception[ti]) AND (psychology[tiab] OR cognitive[tiab] OR participants[tiab])"},
+    {"slug": "neuropsychologie", "nom": "Neuropsychologie", "resume": "Le cerveau et le comportement",
+     "requete": "(neuropsychological[ti] OR neuropsychology[ti] OR \"cognitive impairment\"[ti] OR \"executive function\"[ti] OR \"executive functions\"[ti] OR aphasia[ti] OR \"functional connectivity\"[ti]) AND (behavior[tiab] OR behaviour[tiab] OR cognitive[tiab])"},
+    {"slug": "developpement", "nom": "Enfance et adolescence", "resume": "Grandir, apprendre, être parent",
+     "requete": "(children[ti] OR adolescents[ti] OR adolescence[ti] OR infants[ti] OR parenting[ti] OR childhood[ti]) AND (psychological[tiab] OR emotional[tiab] OR attachment[tiab] OR \"social development\"[tiab] OR \"cognitive development\"[tiab])"},
+    {"slug": "social", "nom": "Psychologie sociale", "resume": "Relations, groupes, influence",
+     "requete": "(\"social psychology\"[tiab] OR prejudice[ti] OR stereotypes[ti] OR loneliness[ti] OR \"social support\"[ti] OR \"romantic relationships\"[ti] OR prosocial[ti] OR \"social media\"[ti] OR conformity[ti]) AND (psychological[tiab] OR psychology[tiab] OR participants[tiab])"},
+    {"slug": "travail", "nom": "Travail", "resume": "Stress, motivation, organisation",
+     "requete": "(burnout[ti] OR \"job satisfaction\"[ti] OR \"work engagement\"[ti] OR workplace[ti] OR \"occupational stress\"[ti] OR leadership[ti] OR employees[ti] OR telework[ti]) AND (psychological[tiab] OR wellbeing[tiab] OR well-being[tiab] OR stress[tiab])"},
+    {"slug": "emotions", "nom": "Émotions et bien-être", "resume": "Ressentir, réguler, aller mieux",
+     "requete": "(emotion[ti] OR emotions[ti] OR \"emotion regulation\"[ti] OR \"well-being\"[ti] OR happiness[ti] OR resilience[ti] OR \"self-compassion\"[ti] OR gratitude[ti]) AND (psychological[tiab] OR psychology[tiab] OR participants[tiab])"}
+  ]
+}

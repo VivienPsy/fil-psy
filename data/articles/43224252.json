@@ -1,0 +1,37 @@
+{
+ "pmid": "43224252",
+ "titre_original": "Effects of long-term physical exercise on attention, behavioral problems, and emotional function in children and adolescents with ADHD and its moderating factors: a systematic review and meta-analysis",
+ "revue": "BMC Psychiatry",
+ "revue_complete": "BMC psychiatry",
+ "auteurs": [
+  "Wang W",
+  "Wang Y",
+  "Zheng X",
+  "Shi J"
+ ],
+ "types": [
+  "Journal Article",
+  "Systematic Review",
+  "Meta-Analysis",
+  "Research Support, Non-U.S. Gov't"
+ ],
+ "langue": "eng",
+ "date_pubmed": "2026-12-21",
+ "doi": "10.1186/s12888-026-08713-7",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/43224252/",
+ "rubrique": "cognition",
+ "type_etude": "méta-analyse",
+ "titre": "TDAH : l'exercice régulier associé à une meilleure attention chez les jeunes",
+ "chapo": "Une synthèse de 36 essais observe des progrès modérés de l'attention, du comportement et des émotions, avec de fortes différences d'une étude à l'autre.",
+ "paragraphes": [
+  "Les auteurs ont réuni 36 essais, soit 1 514 participants, évaluant une pratique physique de longue durée chez des enfants et adolescents ayant un trouble du déficit de l'attention avec ou sans hyperactivité (TDAH). Ils ont comparé les groupes actifs aux groupes témoins sur l'attention, les problèmes de comportement et le fonctionnement émotionnel.",
+  "Les trois domaines s'améliorent de façon modérée. Le type d'exercice fait varier l'effet sur l'attention, tandis que la fréquence des séances joue sur le comportement et les émotions. L'attention dépend aussi de la durée du programme. Une tendance liée à l'âge apparaît, mais elle n'est pas statistiquement significative."
+ ],
+ "a_retenir": [
+  "Les progrès sont modérés dans les trois domaines étudiés.",
+  "Le type d'exercice et la fréquence des séances comptent.",
+  "Les auteurs parlent de bénéfices possibles, pas certains."
+ ],
+ "limites": "Les résultats varient fortement entre les études. L'ampleur du bénéfice pourrait dépendre du programme suivi et de la qualité méthodologique des essais.",
+ "ajoute_le": "2026-12-29"
+}

@@ -1,0 +1,76 @@
+import json
+import tempfile
+import types
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from psycho import pubmed, redaction, site
+from psycho.texte import nombres, propre
+
+CONFIG = json.loads((Path(__file__).parent.parent / "config.json").read_text("utf-8"))
+XML = """<PubmedArticleSet><PubmedArticle><MedlineCitation><PMID>123</PMID><Article>
+<Journal><Title>Emotion (Washington, D.C.)</Title><ISOAbbreviation>Emotion</ISOAbbreviation></Journal>
+<ArticleTitle>Sleep and <i>mood</i>: a meta-analysis.</ArticleTitle>
+<Abstract><AbstractText Label="METHODS">We pooled 1,234 adults (45.5%%).</AbstractText><AbstractText Label="RESULTS">%s</AbstractText></Abstract>
+<AuthorList><Author><LastName>Kovačević</LastName><Initials>A</Initials></Author></AuthorList><Language>eng</Language>
+<PublicationTypeList><PublicationType>Meta-Analysis</PublicationType></PublicationTypeList></Article></MedlineCitation>
+<PubmedData><History><PubMedPubDate PubStatus="entrez"><Year>2026</Year><Month>12</Month><Day>5</Day></PubMedPubDate></History>
+<ArticleIdList><ArticleId IdType="doi">10.1/x</ArticleId></ArticleIdList>
+<ReferenceList><Reference><ArticleIdList><ArticleId IdType="doi">10.9/autre</ArticleId></ArticleIdList></Reference></ReferenceList></PubmedData></PubmedArticle></PubmedArticleSet>""" % ("Sleep helps. " * 70)
+RED = {"publiable": True, "motif": "", "rubrique": "emotions", "type_etude": "méta-analyse", "titre": "Le sommeil <aide>",
+       "chapo": "Chez 1 234 adultes\u2026", "paragraphes": ["Soit 45,5 % des cas."], "a_retenir": ["Oui."], "limites": "Aucune."}
+
+
+class Tests(unittest.TestCase):
+    def setUp(self):
+        self.article = pubmed.lire(XML)[0]
+
+    def test_typographie(self):
+        self.assertEqual(propre("\u201ca\u201d\u00a0\u2014 l\u2019\u0153il\u2026 \u200bβ é"), '"a" - l\'oeil... beta é')
+
+    def test_nombres(self):
+        self.assertEqual(nombres("1,234 et 45.5"), nombres("1 234 et 45,5"))
+        self.assertEqual(nombres("p = .05"), nombres("0,05"))
+
+    def test_lecture(self):
+        a = self.article
+        self.assertEqual((a["pmid"], a["doi"], a["date_pubmed"]), ("123", "10.1/x", "2026-12-05"))
+        self.assertEqual(a["titre_original"], "Sleep and mood: a meta-analysis")
+        self.assertEqual(pubmed.score(a, ["emotion"]), 9)
+        self.assertEqual(pubmed.score({**a, "types": ["Retracted Publication"]}, []), -1)
+
+    def test_controle_des_chiffres(self):
+        self.assertEqual(redaction.verifier(RED, self.article, CONFIG)["chapo"], "Chez 1 234 adultes...")
+        with self.assertRaises(redaction.RedactionRefusee):
+            redaction.verifier({**RED, "limites": "Seulement 87 cas."}, self.article, CONFIG)
+
+    def test_seconde_chance(self):
+        def reponse(red):
+            return types.SimpleNamespace(stop_reason="end_turn", content=[types.SimpleNamespace(type="text", text=json.dumps(red))])
+        client = mock.Mock()
+        client.beta.messages.create.side_effect = [reponse({**RED, "titre": "99 cas"}), reponse(RED)]
+        self.assertTrue(redaction.rediger(client, CONFIG, self.article, "emotions")["publiable"])
+        client.beta.messages.create.side_effect = [types.SimpleNamespace(stop_reason="refusal", content=[])] * 2
+        with self.assertRaises(redaction.RedactionRefusee):
+            redaction.rediger(client, CONFIG, self.article, "emotions")
+
+    def test_site(self):
+        base = {**self.article, **redaction.verifier(RED, self.article, CONFIG), "ajoute_le": "2026-12-29"}
+        articles = [{**base, "pmid": str(i)} for i in range(65)]
+        with tempfile.TemporaryDirectory() as d:
+            sortie = Path(d) / "s"
+            site.construire(CONFIG, articles, sortie, "https://exemple.fr/psy/")
+            for page in sortie.rglob("*.html"):
+                html = page.read_text("utf-8")
+                self.assertNotIn("<aide>", html)
+                for lien in __import__("re").findall(r'(?:href|src)="([^"#]+)"', html):
+                    if not lien.startswith("http"):
+                        cible = (page.parent / lien).resolve()
+                        self.assertTrue((cible / "index.html").exists() if cible.is_dir() else cible.exists(), f"{page} -> {lien}")
+            self.assertTrue((sortie / "rubrique/emotions/3/index.html").exists())
+            self.assertIn("https://exemple.fr/psy/etude/1/", (sortie / "sitemap.xml").read_text())
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,34 @@
+{
+ "pmid": "43244840",
+ "titre_original": "Dissociable decision processes underlying self-referential gaze perception across psychosis vulnerability",
+ "revue": "Psychol Med",
+ "revue_complete": "Psychological medicine",
+ "auteurs": [
+  "Tsui HKH",
+  "Calvin O",
+  "Hsiao JH",
+  "Chan SKW"
+ ],
+ "types": [
+  "Journal Article"
+ ],
+ "langue": "eng",
+ "date_pubmed": "2026-12-28",
+ "doi": "10.1017/S0033291726106886",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/43244840/",
+ "rubrique": "sante-mentale",
+ "type_etude": "étude expérimentale",
+ "titre": "Se croire regardé : deux mécanismes distincts derrière une même impression",
+ "chapo": "Les personnes vulnérables à la psychose ont plus souvent l'impression qu'un visage les regarde. Mais toutes n'arrivent pas à cette conclusion par le même chemin.",
+ "paragraphes": [
+  "Des chercheurs ont montré à 156 participants des visages dont le regard était plus ou moins détourné, en leur demandant si la personne les regardait. Parmi eux, 40 étaient à haut risque clinique de psychose, 58 avaient vécu des expériences de type psychotique sans être dans ce cas, et 58 servaient de groupe de comparaison. Un modèle mathématique a servi à décomposer chaque décision.",
+  "Les deux groupes vulnérables se sentaient plus souvent regardés que le groupe de comparaison. Chez les personnes à haut risque, l'analyse du regard s'ajustait moins bien quand celui-ci se détournait. Chez celles ayant vécu des expériences psychotiques, la réponse penchait d'emblée vers le oui et demandait moins d'indices quand le regard était détourné."
+ ],
+ "a_retenir": [
+  "Une même impression peut venir de processus de décision différents.",
+  "Le penchant de départ pour le oui était surtout associé aux idées délirantes et aux traits schizotypiques.",
+  "Les auteurs y voient un moyen de mieux décrire la diversité des profils."
+ ],
+ "limites": "Le résumé ne précise pas de limites. Les groupes sont de taille modeste, et ce type de comparaison montre des associations, sans dire si ces mécanismes annoncent un trouble.",
+ "ajoute_le": "2026-12-29"
+}

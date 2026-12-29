@@ -1,1 +1,31 @@
-# fil-psy
+# Le Fil Psy
+
+Site d'actualités en psychologie, mis à jour chaque jour sans intervention.
+
+1. `collecter` : cherche sur PubMed les nouveautés de chaque rubrique et garde les études les plus solides.
+2. `rediger` : Claude lit le résumé anglais et écrit un mini article en français. Un contrôle refuse tout chiffre absent du résumé.
+3. `construire` : fabrique le site dans `sortie/`.
+
+## Mise à jour quotidienne
+
+Une tâche planifiée Claude lance `collecter`, lit `consignes`, écrit les articles dans un fichier JSON, puis lance `importer` sur ce fichier et envoie le dossier `data` sur la branche `main`. GitHub reconstruit alors le site et le met en ligne.
+
+La commande `rediger` fait la même chose par l'API Claude, avec une clé `ANTHROPIC_API_KEY` payante.
+
+## Réglages (`config.json`)
+
+- `nom`, `devise` : le titre du site et sa phrase d'accroche.
+- `articles_par_rubrique` : nombre maximal d'articles par rubrique et par jour.
+- `modele` : modèle Claude utilisé par la commande `rediger`.
+- `rubriques` : nom, description et recherche PubMed de chaque rubrique.
+- `revues_privilegiees` : revues mises en avant dans la sélection.
+
+Pour retirer un article, supprimer son fichier dans `data/articles` et ajouter son numéro PubMed dans `data/ecartes.json`, par exemple `{"43227012": "retiré"}`.
+
+## Sur son ordinateur
+
+    pip install -r requirements.txt
+    python -m psycho tout      # demande ANTHROPIC_API_KEY
+    python -m unittest discover -s tests
+
+Les polices Spectral et Libre Franklin sont sous licence libre OFL.

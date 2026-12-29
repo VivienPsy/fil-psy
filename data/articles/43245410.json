@@ -1,0 +1,33 @@
+{
+ "pmid": "43245410",
+ "titre_original": "Loneliness and the human brain: insights from neuroimaging and priorities for future research",
+ "revue": "Nat Prog Brain Health",
+ "revue_complete": "Nature progress. Brain health",
+ "auteurs": [
+  "Tamnes CK",
+  "Tomova L"
+ ],
+ "types": [
+  "Journal Article",
+  "Review"
+ ],
+ "langue": "eng",
+ "date_pubmed": "2026-12-28",
+ "doi": "10.1038/s44559-026-00010-y",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/43245410/",
+ "rubrique": "neuropsychologie",
+ "type_etude": "article de perspective",
+ "titre": "Ce que l'imagerie cérébrale commence à dire de la solitude",
+ "chapo": "Se sentir seul est lié à des différences dans plusieurs réseaux du cerveau, selon un article qui fait le point sur les travaux en IRM et sur leurs lacunes.",
+ "paragraphes": [
+  "La solitude n'est pas le simple fait d'être seul. Les auteurs la définissent comme l'écart ressenti entre les liens que l'on a et ceux que l'on voudrait avoir. Elle est solidement associée à une moins bonne santé mentale et physique, à tous les âges. Elle n'augmente pas partout, mais elle progresse chez les adolescents et les jeunes adultes.",
+  "Les études d'IRM passées en revue relèvent des différences dans des régions liées à la compréhension des autres, aux pensées tournées vers soi, à la mémoire des événements vécus et au contrôle de l'action. Les résultats les plus constants concernent le réseau du mode par défaut, actif quand l'esprit vagabonde, ainsi que des zones internes du lobe temporal et le cortex préfrontal."
+ ],
+ "a_retenir": [
+  "La solitude est un ressenti, pas un nombre de contacts.",
+  "Le réseau du mode par défaut est la piste la plus constante.",
+  "Les auteurs demandent des études qui suivent les personnes dans le temps."
+ ],
+ "limites": "Il s'agit d'une synthèse argumentée, sans données nouvelles. Les auteurs appellent à mieux mesurer la solitude et à mener des études longitudinales et expérimentales, en tenant compte des facteurs génétiques et du contexte.",
+ "ajoute_le": "2026-12-29"
+}

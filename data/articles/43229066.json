@@ -1,0 +1,38 @@
+{
+ "pmid": "43229066",
+ "titre_original": "Effects of physical activity on executive function components and academic performance in children aged 6-12 years: a systematic review and meta-analysis of randomized controlled trials",
+ "revue": "BMC Public Health",
+ "revue_complete": "BMC public health",
+ "auteurs": [
+  "Qiu P",
+  "Zhou T",
+  "Wu J",
+  "Liu Y",
+  "Guo X",
+  "Wang H"
+ ],
+ "types": [
+  "Journal Article",
+  "Systematic Review",
+  "Meta-Analysis"
+ ],
+ "langue": "eng",
+ "date_pubmed": "2026-12-22",
+ "doi": "10.1186/s12889-026-29845-1",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/43229066/",
+ "rubrique": "neuropsychologie",
+ "type_etude": "méta-analyse",
+ "titre": "L'activité physique profite surtout aux maths chez les 6-12 ans",
+ "chapo": "Bouger améliorerait les résultats en mathématiques et certains aspects des fonctions exécutives des enfants. Le langage, lui, ne progresse pas de façon significative.",
+ "paragraphes": [
+  "Les fonctions exécutives permettent de se contrôler, de garder une information en tête et de changer de stratégie. Pour savoir si l'activité physique les renforce, les auteurs ont réuni les essais randomisés menés chez des enfants de 6 à 12 ans. Trente et une études ont été retenues, dont 18 ont pu être combinées dans les calculs.",
+  "L'activité physique améliore les performances en mathématiques, la vitesse pour freiner une réponse automatique et la quantité d'informations gardées en mémoire de travail. Aucun effet significatif n'apparaît pour la souplesse mentale, la précision des réponses ou le langage. Avec une méthode de calcul plus prudente, seul le résultat en mathématiques reste solide."
+ ],
+ "a_retenir": [
+  "Le gain en mathématiques est le résultat le plus robuste.",
+  "Les effets sur le contrôle de soi et la mémoire de travail sont moins stables.",
+  "Rien de significatif n'est observé pour le langage."
+ ],
+ "limites": "Le niveau de certitude est faible à très faible, en raison de biais possibles, de résultats très variables et de mesures imprécises. Les auteurs appellent à la prudence.",
+ "ajoute_le": "2026-12-29"
+}

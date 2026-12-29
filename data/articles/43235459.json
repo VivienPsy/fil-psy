@@ -1,0 +1,35 @@
+{
+ "pmid": "43235459",
+ "titre_original": "Effects of cognitive behavioral therapy on psychological distress in patients with cancer: a systematic review and meta-analysis",
+ "revue": "BMC Psychol",
+ "revue_complete": "BMC psychology",
+ "auteurs": [
+  "Zheng S",
+  "Tang L",
+  "Zhou H"
+ ],
+ "types": [
+  "Journal Article",
+  "Systematic Review",
+  "Meta-Analysis"
+ ],
+ "langue": "eng",
+ "date_pubmed": "2026-12-23",
+ "doi": "10.1186/s40359-026-05710-z",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/43235459/",
+ "rubrique": "psychotherapies",
+ "type_etude": "méta-analyse",
+ "titre": "Cancer : les TCC allègent la détresse, la fatigue et la peur de la récidive",
+ "chapo": "Une synthèse de treize essais randomisés conclut à un bénéfice des thérapies cognitives et comportementales chez les adultes atteints d'un cancer, en ligne comme en face à face.",
+ "paragraphes": [
+  "Les auteurs ont cherché dans cinq bases de données les essais randomisés évaluant une thérapie cognitive et comportementale (TCC) chez des adultes atteints d'un cancer. Treize essais, soit 1 193 participants, ont été retenus. Ils mesuraient la détresse psychologique, la qualité de vie, la fatigue et la peur de voir la maladie revenir.",
+  "Comparée aux groupes témoins, la TCC réduit la détresse psychologique, la fatigue et la peur de la récidive. La qualité de vie s'améliore. Les séances en groupe semblent plus efficaces sur la détresse que les séances individuelles. Aucune différence significative n'est relevée entre les programmes en ligne et ceux en présence d'un thérapeute."
+ ],
+ "a_retenir": [
+  "Quatre aspects du vécu de la maladie s'améliorent.",
+  "Le format en groupe semble avoir un avantage sur la détresse.",
+  "Le format en ligne ne fait pas significativement moins bien."
+ ],
+ "limites": "Les auteurs demandent d'autres essais de bonne qualité avec un suivi à long terme : la durée des bénéfices reste à établir.",
+ "ajoute_le": "2026-12-29"
+}
