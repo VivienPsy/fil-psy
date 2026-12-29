@@ -16,6 +16,10 @@ La commande `rediger` fait la même chose par l'API Claude, avec une clé `ANTHR
 
 - `nom`, `devise` : le titre du site et sa phrase d'accroche.
 - `articles_par_rubrique` : nombre maximal d'articles par rubrique et par jour.
+- `date_debut` : aucune étude entrée dans PubMed avant cette date n'est collectée.
+- `annee_minimale` : aucune étude publiée avant cette année n'est collectée.
+- `jours_de_recherche` : nombre de jours récents couverts à chaque passage.
+- `candidats_par_rubrique` : nombre d'études lues par rubrique, remplaçants compris.
 - `modele` : modèle Claude utilisé par la commande `rediger`.
 - `rubriques` : nom, description et recherche PubMed de chaque rubrique.
 - `revues_privilegiees` : revues mises en avant dans la sélection.

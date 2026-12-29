@@ -40,6 +40,11 @@ class Tests(unittest.TestCase):
         self.assertEqual(pubmed.score(a, ["emotion"]), 9)
         self.assertEqual(pubmed.score({**a, "types": ["Retracted Publication"]}, []), -1)
 
+    def test_periode(self):
+        jour = __import__("datetime").date
+        self.assertEqual(pubmed.periode(CONFIG, jour(2026, 12, 30)), (jour(2026, 12, 29), jour(2026, 12, 30)))
+        self.assertEqual(pubmed.periode(CONFIG, jour(2027, 2, 10)), (jour(2027, 2, 3), jour(2027, 2, 10)))
+
     def test_controle_des_chiffres(self):
         self.assertEqual(redaction.verifier(RED, self.article, CONFIG)["chapo"], "Chez 1 234 adultes...")
         with self.assertRaises(redaction.RedactionRefusee):

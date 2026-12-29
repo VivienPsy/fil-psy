@@ -232,7 +232,7 @@ def apercu(config, articles, sortie):
     (sortie / "index.html").write_text(f"""<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(config['nom'])}</title>
-<meta name="claude:search" content="Aperçu d'un site français d'actualités en psychologie : mini articles rédigés depuis des résumés PubMed, classés par rubrique, avec un lien vers chaque étude. Mise en page de journal, fond blanc et bleu outremer.">
+<meta name="claude:search" content="Aperçu d'un site français d'actualités en psychologie : mini articles rédigés depuis des résumés PubMed, classés par rubrique, avec un lien vers chaque étude. Mise en page de journal, tons sable.">
 <style>{css}</style></head><body><div id="page">{vues['accueil']}</div>
 <script type="application/json" id="vues">{donnees}</script>
 <script>{{const v=JSON.parse(document.getElementById('vues').textContent),p=document.getElementById('page');

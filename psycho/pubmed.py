@@ -1,4 +1,5 @@
 """Collecte des nouveaux articles sur PubMed par l'API officielle E-utilities."""
+import datetime
 import json
 import os
 import time
@@ -35,10 +36,20 @@ def _appel(outil, **params):
             time.sleep(3 * 2 ** essai)
 
 
-def chercher(requete, jours, maximum=60):
-    terme = f"{requete} AND hasabstract NOT (mice[ti] OR rats[ti] OR rat[ti] OR mouse[ti])"
-    rep = json.loads(_appel("esearch.fcgi", term=terme, datetype="edat", reldate=jours,
-                            retmax=maximum, retmode="json", sort="relevance"))
+def periode(config, aujourdhui=None):
+    """Dates d'entrée dans PubMed à couvrir : les derniers jours, jamais avant date_debut."""
+    fin = aujourdhui or datetime.date.today()
+    debut = max(fin - datetime.timedelta(days=config["jours_de_recherche"]),
+                datetime.date.fromisoformat(config["date_debut"]))
+    return min(debut, fin), fin
+
+
+def chercher(requete, config, maximum=60):
+    debut, fin = periode(config)
+    terme = (f"{requete} AND hasabstract AND {config['annee_minimale']}:3000[dp]"
+             " NOT (mice[ti] OR rats[ti] OR rat[ti] OR mouse[ti])")
+    rep = json.loads(_appel("esearch.fcgi", term=terme, datetype="edat", mindate=f"{debut:%Y/%m/%d}",
+                            maxdate=f"{fin:%Y/%m/%d}", retmax=maximum, retmode="json", sort="relevance"))
     return rep["esearchresult"].get("idlist", [])
 
 
@@ -101,11 +112,11 @@ def collecter(config, deja_vus):
     revues = [r.lower() for r in config["revues_privilegiees"]]
     choisis, pris = {}, set(deja_vus)
     for rub in config["rubriques"]:
-        ids = [i for i in chercher(rub["requete"], config["jours_de_recherche"]) if i not in pris]
+        ids = [i for i in chercher(rub["requete"], config) if i not in pris]
         lot = lire(_appel("efetch.fcgi", id=",".join(ids), retmode="xml")) if ids else []
         notes = [(score(a, revues), -rang, a) for rang, a in enumerate(lot)]
         notes = sorted((n for n in notes if n[0] >= 0), key=lambda n: n[:2], reverse=True)
-        retenus = [a for _, _, a in notes[: config["articles_par_rubrique"] * 3]]
+        retenus = [a for _, _, a in notes[: config["candidats_par_rubrique"]]]
         pris.update(a["pmid"] for a in retenus)
         choisis[rub["slug"]] = retenus
     return choisis
