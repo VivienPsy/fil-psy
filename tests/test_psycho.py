@@ -37,13 +37,23 @@ class Tests(unittest.TestCase):
         a = self.article
         self.assertEqual((a["pmid"], a["doi"], a["date_pubmed"]), ("123", "10.1/x", "2026-12-05"))
         self.assertEqual(a["titre_original"], "Sleep and mood: a meta-analysis")
-        self.assertEqual(pubmed.score(a, ["emotion"]), 9)
-        self.assertEqual(pubmed.score({**a, "types": ["Retracted Publication"]}, []), -1)
+        self.assertEqual(pubmed.score(a, (), {"emotion"}), 9.1)
+        self.assertEqual(pubmed.score({**a, "types": ["Retracted Publication"]}), -1)
 
     def test_periode(self):
         jour = __import__("datetime").date
         self.assertEqual(pubmed.periode(CONFIG, jour(2026, 12, 30)), (jour(2026, 12, 29), jour(2026, 12, 30)))
         self.assertEqual(pubmed.periode(CONFIG, jour(2027, 2, 10)), (jour(2027, 2, 3), jour(2027, 2, 10)))
+
+    def test_selection(self):
+        self.assertEqual(pubmed.nom_revue("The lancet. Psychiatry"), pubmed.nom_revue("Lancet Psychiatry"))
+        self.assertEqual(pubmed.nom_revue("Cortex; a journal devoted to the study"), "cortex")
+        self.assertEqual(pubmed.participants("In 2024, we studied 1,234 older adults (n = 600 women; 45% adults)."), 1234)
+        self.assertEqual(pubmed.participants("Twelve women were interviewed in 2020."), 0)
+        petit = {**self.article, "types": [], "resume": "We tested 40 students. " + "Sleep helps. " * 70}
+        grand = {**petit, "resume": petit["resume"].replace("40", "4,000")}
+        self.assertGreater(pubmed.score(grand), pubmed.score(petit))
+        self.assertGreater(pubmed.score(petit, {"emotion"}), pubmed.score(grand, (), {"autre"}))
 
     def test_date_debut(self):
         config = {**CONFIG, "rubriques": CONFIG["rubriques"][:1]}

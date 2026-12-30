@@ -12,6 +12,10 @@ Une tâche planifiée Claude lance `collecter`, lit `consignes`, écrit les arti
 
 La commande `rediger` fait la même chose par l'API Claude, avec une clé `ANTHROPIC_API_KEY` payante.
 
+## Choix des études
+
+Chaque étude reçoit une note calculée sans IA : méthode (jusqu'à 4 points), revue (jusqu'à 5), nombre de participants (jusqu'à 3). Les études de validation de questionnaires, les essais pilotes et les sujets surtout médicaux perdent des points. À égalité, l'ordre de pertinence de PubMed départage. Une étude non retenue reste en course pendant `jours_de_recherche` jours.
+
 ## Réglages (`config.json`)
 
 - `nom`, `devise` : le titre du site et sa phrase d'accroche.
@@ -22,7 +26,7 @@ La commande `rediger` fait la même chose par l'API Claude, avec une clé `ANTHR
 - `candidats_par_rubrique` : nombre d'études lues par rubrique, remplaçants compris.
 - `modele` : modèle Claude utilisé par la commande `rediger`.
 - `rubriques` : nom, description et recherche PubMed de chaque rubrique.
-- `revues_privilegiees` : revues mises en avant dans la sélection.
+- `revues_majeures` et `revues_specialisees` : revues mises en avant dans la sélection, 5 et 3 points.
 
 Pour retirer un article, supprimer son fichier dans `data/articles` et ajouter son numéro PubMed dans `data/ecartes.json`, par exemple `{"43227012": "retiré"}`.
 

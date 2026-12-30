@@ -48,3 +48,8 @@ def nombres(texte):
         n = n.replace(",", ".")
         trouves.add(f"{float(n):g}" if len(n) < 15 else n)
     return trouves
+
+
+def nombre_entier(texte):
+    """"1,234" ou "1 234" devient 1234."""
+    return int(re.sub(r"[ ,]", "", texte))

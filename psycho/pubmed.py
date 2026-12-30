@@ -1,14 +1,16 @@
 """Collecte des nouveaux articles sur PubMed par l'API officielle E-utilities."""
 import datetime
 import json
+import math
 import os
+import re
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
-from .texte import propre
+from .texte import nombre_entier, propre
 
 BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 # Types de publication sans résultat nouveau, ou retirés : jamais publiés.
@@ -44,7 +46,7 @@ def periode(config, aujourdhui=None):
     return min(debut, fin), fin
 
 
-def chercher(requete, config, maximum=60):
+def chercher(requete, config, maximum=400):
     debut, fin = periode(config)
     terme = (f"{requete} AND hasabstract AND {config['annee_minimale']}:3000[dp]"
              " NOT (mice[ti] OR rats[ti] OR rat[ti] OR mouse[ti])")
@@ -92,31 +94,74 @@ def lire(xml):
     return articles
 
 
-def score(article, revues):
-    if EXCLUS & set(article["types"]) or len(article["resume"]) < 700:
+def nom_revue(nom):
+    """Nom de revue comparable : "The lancet. Psychiatry" et "Lancet Psychiatry" deviennent identiques."""
+    nom = re.split(r" [:=] |; | \(", nom.lower())[0]
+    nom = re.sub(r"[^\w ]", " ", nom.replace("&", "and").replace("-", " "))
+    return re.sub(r"^the ", "", " ".join(nom.split()))
+
+
+_GENS = (r"(?:participants?|adults?|patients?|students?|adolescents?|children|individuals|people|persons|women|men|"
+         r"employees|workers|nurses|teachers|parents|mothers|respondents|undergraduates|youths?|couples|"
+         r"caregivers|veterans|physicians|infants|volunteers|clients|subjects|residents)")
+_NOMBRE = r"(\d{1,3}(?:[, ]\d{3})+|\d+)"
+_EFFECTIFS = [re.compile(rf"\bn ?= ?{_NOMBRE}", re.I),
+              re.compile(rf"(?<![\d.,%-]){_NOMBRE} (?!%)(?:[a-z][\w-]* ){{0,3}}{_GENS}\b", re.I)]
+
+
+def participants(resume):
+    """Plus grand effectif annoncé dans le résumé, ou 0 si aucun n'est trouvé."""
+    trouves = [nombre_entier(m[1]) for motif in _EFFECTIFS for m in motif.finditer(resume)]
+    return max((n for n in trouves if not 1900 <= n <= 2100), default=0)
+
+
+def score(article, majeures=(), specialisees=()):
+    """Note de solidité et d'intérêt, calculée sans IA. -1 : jamais publié."""
+    titre, resume = article["titre_original"].lower(), article["resume"].lower()
+    if EXCLUS & set(article["types"]) or len(resume) < 700 or "protocol" in titre:
         return -1
-    points = max((POIDS.get(t, 0) for t in article["types"]), default=0)
-    titre = article["titre_original"].lower()
-    if not points and ("meta-analysis" in titre or "systematic review" in titre):
-        points = 4 if "meta-analysis" in titre else 2
-    if "protocol" in titre:
-        return -1
-    nom = article["revue_complete"].lower()
-    if any(nom == r or nom.startswith(r + " (") or nom.startswith(r + " :") for r in revues):
-        points += 5
-    return points
+    methode = max((POIDS.get(t, 0) for t in article["types"]), default=0)
+    if "meta-analysis" in titre:
+        methode = max(methode, 4)
+    elif "systematic review" in titre:
+        methode = max(methode, 2)
+    elif "randomized" in titre or "randomised" in titre:
+        methode = max(methode, 3)
+    elif re.search(r"longitudinal|prospective|cohort|preregistered|pre-registered", titre + " " + resume):
+        methode = max(methode, 1)
+
+    nom = nom_revue(article["revue_complete"])
+    if nom in majeures:
+        revue = 5
+    elif nom in specialisees:
+        revue = 3
+    else:
+        revue = 1 if re.search(r"psych|behavio|cognit|emotion|mental", nom) else 0
+
+    # 100 participants : 1 point, 1 000 : 2 points, 10 000 et plus : 3 points.
+    n = participants(article["resume"])
+    effectif = min(3, max(0, round(math.log10(n) - 1, 1))) if n else 0
+
+    malus = 0
+    if re.search(r"psychometric|validation of|validity|factor structure|bibliometric|scoping review", titre):
+        malus += 2  # utile aux chercheurs, peu parlant pour le public
+    if re.search(r"\bpilot\b|feasibility", titre):
+        malus += 1
+    if not re.search(r"psycholog|emotion|cognit|mental|behavio|depress|anxi|stress|well-?being", titre + " " + nom):
+        malus += 3  # sans doute plus médical que psychologique
+    return max(0, round(methode + revue + effectif - malus, 1))
 
 
 def collecter(config, deja_vus):
     """Choisit les meilleurs nouveaux articles de chaque rubrique, avec des remplaçants."""
-    revues = [r.lower() for r in config["revues_privilegiees"]]
+    revues = [{nom_revue(r) for r in config[cle]} for cle in ("revues_majeures", "revues_specialisees")]
     choisis, pris = {}, set(deja_vus)
     for rub in config["rubriques"]:
         ids = [i for i in chercher(rub["requete"], config) if i not in pris]
         lot = lire(_appel("efetch.fcgi", id=",".join(ids), retmode="xml")) if ids else []
         # La recherche PubMed peut renvoyer des études entrées un peu avant la date demandée.
         lot = [a for a in lot if a["date_pubmed"] >= config["date_debut"]]
-        notes = [(score(a, revues), -rang, a) for rang, a in enumerate(lot)]
+        notes = [(score(a, *revues), -rang, a) for rang, a in enumerate(lot)]
         notes = sorted((n for n in notes if n[0] >= 0), key=lambda n: n[:2], reverse=True)
         retenus = [a for _, _, a in notes[: config["candidats_par_rubrique"]]]
         pris.update(a["pmid"] for a in retenus)
