@@ -45,6 +45,12 @@ class Tests(unittest.TestCase):
         self.assertEqual(pubmed.periode(CONFIG, jour(2026, 12, 30)), (jour(2026, 12, 29), jour(2026, 12, 30)))
         self.assertEqual(pubmed.periode(CONFIG, jour(2027, 2, 10)), (jour(2027, 2, 3), jour(2027, 2, 10)))
 
+    def test_date_debut(self):
+        config = {**CONFIG, "rubriques": CONFIG["rubriques"][:1]}
+        with mock.patch.object(pubmed, "chercher", return_value=["123"]), mock.patch.object(pubmed, "_appel", return_value=XML):
+            self.assertEqual(pubmed.collecter({**config, "date_debut": "2026-12-05"}, [])["sante-mentale"][0]["pmid"], "123")
+            self.assertEqual(pubmed.collecter({**config, "date_debut": "2026-12-06"}, [])["sante-mentale"], [])
+
     def test_controle_des_chiffres(self):
         self.assertEqual(redaction.verifier(RED, self.article, CONFIG)["chapo"], "Chez 1 234 adultes...")
         with self.assertRaises(redaction.RedactionRefusee):

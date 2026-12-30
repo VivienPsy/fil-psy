@@ -114,6 +114,8 @@ def collecter(config, deja_vus):
     for rub in config["rubriques"]:
         ids = [i for i in chercher(rub["requete"], config) if i not in pris]
         lot = lire(_appel("efetch.fcgi", id=",".join(ids), retmode="xml")) if ids else []
+        # La recherche PubMed peut renvoyer des études entrées un peu avant la date demandée.
+        lot = [a for a in lot if a["date_pubmed"] >= config["date_debut"]]
         notes = [(score(a, revues), -rang, a) for rang, a in enumerate(lot)]
         notes = sorted((n for n in notes if n[0] >= 0), key=lambda n: n[:2], reverse=True)
         retenus = [a for _, _, a in notes[: config["candidats_par_rubrique"]]]
