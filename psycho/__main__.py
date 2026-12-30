@@ -4,6 +4,7 @@ import datetime
 import json
 import os
 import sys
+from collections import Counter
 from pathlib import Path
 
 from . import pubmed, redaction, site
@@ -35,7 +36,7 @@ def publier(article, red):
         ecarter(article["pmid"], red["motif"] or "hors sujet")
         return False
     # Le résumé d'origine appartient à son éditeur : il n'est ni gardé ni republié.
-    fiche = {k: v for k, v in article.items() if k != "resume"}
+    fiche = {k: v for k, v in article.items() if k not in ("resume", "rubrique_proposee", "note")}
     fiche.update({k: v for k, v in red.items() if k not in ("publiable", "motif")})
     fiche["ajoute_le"] = datetime.date.today().isoformat()
     ecrire_json(ARTICLES / f"{article['pmid']}.json", fiche)
@@ -47,33 +48,32 @@ def cmd_collecter(config):
     vus = {p.stem for p in ARTICLES.glob("*.json")} | set(lire_json(ECARTES, {}))
     choisis = pubmed.collecter(config, vus)
     ecrire_json(ATTENTE, choisis)
-    print("candidats :", {k: len(v) for k, v in choisis.items()})
+    print(f"{len(choisis)} candidats :", dict(Counter(a["rubrique_proposee"] for a in choisis)))
 
 
 def cmd_rediger(config):
     import anthropic
     client = anthropic.Anthropic(max_retries=4)
-    publies = erreurs = 0
-    for rubrique, candidats in lire_json(ATTENTE, {}).items():
-        reste = config["articles_par_rubrique"]
-        for article in candidats:
-            if not reste:
-                break
-            try:
-                red = redaction.rediger(client, config, article, rubrique)
-            except redaction.RedactionRefusee as e:
-                ecarter(article["pmid"], f"contrôle : {e}")
-                continue
-            except (anthropic.AuthenticationError, anthropic.PermissionDeniedError):
-                raise
-            except anthropic.APIError as e:
-                erreurs += 1  # sera retenté à la prochaine exécution
-                print(f"  erreur {article['pmid']} : {e}", file=sys.stderr)
-                continue
-            if publier(article, red):
-                reste -= 1
-                publies += 1
-    print(f"{publies} article(s) publié(s), {erreurs} erreur(s)")
+    erreurs, publies = 0, Counter()
+    for article in lire_json(ATTENTE, []):
+        if publies.total() >= config["articles_par_jour"]:
+            break
+        if publies[article["rubrique_proposee"]] >= config["maximum_par_rubrique"]:
+            continue
+        try:
+            red = redaction.rediger(client, config, article, article["rubrique_proposee"])
+        except redaction.RedactionRefusee as e:
+            ecarter(article["pmid"], f"contrôle : {e}")
+            continue
+        except (anthropic.AuthenticationError, anthropic.PermissionDeniedError):
+            raise
+        except anthropic.APIError as e:
+            erreurs += 1  # sera retenté à la prochaine exécution
+            print(f"  erreur {article['pmid']} : {e}", file=sys.stderr)
+            continue
+        if publier(article, red):
+            publies[red["rubrique"]] += 1
+    print(f"{publies.total()} article(s) publié(s), {erreurs} erreur(s)")
     if erreurs and not publies:
         sys.exit("aucun article n'a pu être rédigé")
 
@@ -83,15 +83,19 @@ def cmd_consignes(config):
     print(redaction.CONSIGNES)
     print("\nFORMAT : un fichier JSON {numéro PubMed: rédaction}, chaque rédaction suivant ce schéma :")
     print(json.dumps(redaction.schema(config), ensure_ascii=False))
-    print(f"\nPublier au plus {config['articles_par_rubrique']} article(s) par rubrique proposée, les suivants sont des remplaçants.")
-    for rubrique, lot in lire_json(ATTENTE, {}).items():
-        for article in lot:
-            print(f"\n=== {article['pmid']}\n{redaction.notice(article, rubrique)}")
+    print(f"""
+CHOIX : les études sont classées de la plus solide à la moins solide, toutes rubriques confondues.
+- Publier au plus {config['articles_par_jour']} articles aujourd'hui, et au plus {config['maximum_par_rubrique']} par rubrique finale.
+- Suivre l'ordre, sauf si une étude manque de poids ou d'intérêt pour le public face à une autre, même d'une autre rubrique.
+- Ne jamais remplir une rubrique pour la remplir : elle peut rester vide. Mieux vaut publier moins que publier une étude faible.
+- Ne pas rédiger les études laissées de côté : elles restent en course quelques jours. Ne mettre publiable à false que pour une étude à écarter définitivement.""")
+    for article in lire_json(ATTENTE, []):
+        print(f"\n=== {article['pmid']} (note {article['note']})\n{redaction.notice(article, article['rubrique_proposee'])}")
 
 
 def cmd_importer(config, fichier):
     """Importe des rédactions préparées hors API : {pmid: rédaction}, avec les mêmes contrôles."""
-    attente = {a["pmid"]: a for lot in lire_json(ATTENTE, {}).values() for a in lot}
+    attente = {a["pmid"]: a for a in lire_json(ATTENTE, [])}
     refus = 0
     for pmid, red in lire_json(Path(fichier)).items():
         try:

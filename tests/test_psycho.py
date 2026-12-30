@@ -55,11 +55,17 @@ class Tests(unittest.TestCase):
         self.assertGreater(pubmed.score(grand), pubmed.score(petit))
         self.assertGreater(pubmed.score(petit, {"emotion"}), pubmed.score(grand, (), {"autre"}))
 
+    def test_classement_entre_rubriques(self):
+        notes = [(9 - i / 10, i, "sante-mentale", {"pmid": f"s{i}"}) for i in range(8)]
+        notes += [(5, 0, "travail", {"pmid": "t"}), (2.9, 0, "social", {"pmid": "faible"})]
+        choisis = [a["pmid"] for a in pubmed.classer(notes, CONFIG)]
+        self.assertEqual(choisis, ["s0", "s1", "s2", "t"])
+
     def test_date_debut(self):
-        config = {**CONFIG, "rubriques": CONFIG["rubriques"][:1]}
+        config = {**CONFIG, "note_minimale": 0}
         with mock.patch.object(pubmed, "chercher", return_value=["123"]), mock.patch.object(pubmed, "_appel", return_value=XML):
-            self.assertEqual(pubmed.collecter({**config, "date_debut": "2026-12-05"}, [])["sante-mentale"][0]["pmid"], "123")
-            self.assertEqual(pubmed.collecter({**config, "date_debut": "2026-12-06"}, [])["sante-mentale"], [])
+            self.assertEqual(pubmed.collecter({**config, "date_debut": "2026-12-05"}, [])[0]["pmid"], "123")
+            self.assertEqual(pubmed.collecter({**config, "date_debut": "2026-12-06"}, []), [])
 
     def test_controle_des_chiffres(self):
         self.assertEqual(redaction.verifier(RED, self.article, CONFIG)["chapo"], "Chez 1 234 adultes...")

@@ -14,16 +14,18 @@ La commande `rediger` fait la même chose par l'API Claude, avec une clé `ANTHR
 
 ## Choix des études
 
-Chaque étude reçoit une note calculée sans IA : méthode (jusqu'à 4 points), revue (jusqu'à 5), nombre de participants (jusqu'à 3). Les études de validation de questionnaires, les essais pilotes et les sujets surtout médicaux perdent des points. À égalité, l'ordre de pertinence de PubMed départage. Une étude non retenue reste en course pendant `jours_de_recherche` jours.
+Chaque étude reçoit une note calculée sans IA : méthode (jusqu'à 4 points), revue (jusqu'à 5), nombre de participants (jusqu'à 3). Les études de validation de questionnaires, les essais pilotes et les sujets surtout médicaux perdent des points. À égalité, l'ordre de pertinence de PubMed départage. Les études sont ensuite comparées entre toutes les rubriques : une rubrique peut rester vide au profit d'une autre. Une étude non retenue reste en course pendant `jours_de_recherche` jours.
 
 ## Réglages (`config.json`)
 
 - `nom`, `devise` : le titre du site et sa phrase d'accroche.
-- `articles_par_rubrique` : nombre maximal d'articles par rubrique et par jour.
+- `articles_par_jour` : nombre maximal d'articles par jour.
+- `maximum_par_rubrique` : nombre maximal d'articles d'une même rubrique par jour.
+- `note_minimale` : une étude moins bien notée n'est jamais proposée, même si sa rubrique reste vide.
 - `date_debut` : aucune étude entrée dans PubMed avant cette date n'est collectée.
 - `annee_minimale` : aucune étude publiée avant cette année n'est collectée.
 - `jours_de_recherche` : nombre de jours récents couverts à chaque passage.
-- `candidats_par_rubrique` : nombre d'études lues par rubrique, remplaçants compris.
+- `candidats_par_jour` : nombre d'études lues par jour, remplaçants compris.
 - `modele` : modèle Claude utilisé par la commande `rediger`.
 - `rubriques` : nom, description et recherche PubMed de chaque rubrique.
 - `revues_majeures` et `revues_specialisees` : revues mises en avant dans la sélection, 5 et 3 points.

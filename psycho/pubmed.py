@@ -152,18 +152,37 @@ def score(article, majeures=(), specialisees=()):
     return max(0, round(methode + revue + effectif - malus, 1))
 
 
-def collecter(config, deja_vus):
-    """Choisit les meilleurs nouveaux articles de chaque rubrique, avec des remplaçants."""
-    revues = [{nom_revue(r) for r in config[cle]} for cle in ("revues_majeures", "revues_specialisees")]
-    choisis, pris = {}, set(deja_vus)
-    for rub in config["rubriques"]:
-        ids = [i for i in chercher(rub["requete"], config) if i not in pris]
-        lot = lire(_appel("efetch.fcgi", id=",".join(ids), retmode="xml")) if ids else []
-        # La recherche PubMed peut renvoyer des études entrées un peu avant la date demandée.
-        lot = [a for a in lot if a["date_pubmed"] >= config["date_debut"]]
-        notes = [(score(a, *revues), -rang, a) for rang, a in enumerate(lot)]
-        notes = sorted((n for n in notes if n[0] >= 0), key=lambda n: n[:2], reverse=True)
-        retenus = [a for _, _, a in notes[: config["candidats_par_rubrique"]]]
-        pris.update(a["pmid"] for a in retenus)
-        choisis[rub["slug"]] = retenus
+def classer(notes, config):
+    """Garde les études les mieux notées, toutes rubriques confondues.
+
+    `notes` contient des (note, rang PubMed, rubrique, article). Une rubrique sans étude assez
+    solide reste vide, et aucune ne prend toute la place (un remplaçant de plus que le maximum publié).
+    """
+    choisis, par_rubrique = [], {}
+    for note, _, rubrique, article in sorted(notes, key=lambda n: (-n[0], n[1])):
+        if note < config["note_minimale"] or len(choisis) >= config["candidats_par_jour"]:
+            break
+        if par_rubrique.get(rubrique, 0) <= config["maximum_par_rubrique"]:
+            par_rubrique[rubrique] = par_rubrique.get(rubrique, 0) + 1
+            choisis.append({**article, "rubrique_proposee": rubrique, "note": note})
     return choisis
+
+
+def collecter(config, deja_vus):
+    """Cherche les nouveautés de toutes les rubriques et renvoie les meilleures, la plus solide d'abord."""
+    revues = [{nom_revue(r) for r in config[cle]} for cle in ("revues_majeures", "revues_specialisees")]
+    trouves = {r["slug"]: chercher(r["requete"], config) for r in config["rubriques"]}
+    # Une étude trouvée par plusieurs rubriques va à la moins fournie.
+    place = {}
+    for slug in sorted(trouves, key=lambda s: len(trouves[s])):
+        for rang, pmid in enumerate(trouves[slug]):
+            if pmid not in deja_vus:
+                place.setdefault(pmid, (slug, rang))
+    ids, notes = list(place), []
+    for debut in range(0, len(ids), 200):
+        for a in lire(_appel("efetch.fcgi", id=",".join(ids[debut:debut + 200]), retmode="xml")):
+            # La recherche PubMed peut renvoyer des études entrées un peu avant la date demandée.
+            if a["pmid"] in place and a["date_pubmed"] >= config["date_debut"]:
+                slug, rang = place[a["pmid"]]
+                notes.append((score(a, *revues), rang, slug, a))
+    return classer(notes, config)

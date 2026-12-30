@@ -1,11 +1,13 @@
 {
   "nom": "Le Fil Psy",
   "devise": "La recherche en psychologie, résumée en français chaque jour",
-  "articles_par_rubrique": 1,
+  "articles_par_jour": 8,
+  "maximum_par_rubrique": 2,
+  "note_minimale": 3,
   "jours_de_recherche": 7,
   "date_debut": "2026-12-29",
   "annee_minimale": 2026,
-  "candidats_par_rubrique": 2,
+  "candidats_par_jour": 12,
   "modele": "claude-opus-5-6",
   "revues_majeures": [
     "JAMA Psychiatry",
