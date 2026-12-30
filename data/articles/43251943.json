@@ -1,0 +1,36 @@
+{
+ "pmid": "43251943",
+ "titre_original": "When artificial intelligence gets it wrong: expectation confirmation, trust erosion, and reliance in algorithmic decision-making",
+ "revue": "Front Psychol",
+ "revue_complete": "Frontiers in psychology",
+ "auteurs": [
+  "Uhm JP",
+  "Kim M",
+  "Park S",
+  "Kwak M",
+  "Moon S",
+  "Kang K"
+ ],
+ "types": [
+  "Journal Article"
+ ],
+ "langue": "eng",
+ "date_pubmed": "2026-12-29",
+ "doi": "10.3389/fpsyg.2026.1973138",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/43251943/",
+ "rubrique": "cognition",
+ "type_etude": "expérience et enquête en ligne",
+ "titre": "À erreur égale, une IA perd plus la confiance qu'un humain",
+ "chapo": "Face à la même mauvaise décision d'arbitrage, les participants sanctionnent davantage une intelligence artificielle qu'une personne.",
+ "paragraphes": [
+  "Quand une intelligence artificielle (IA) se trompe, la juge-t-on comme un humain ? Des chercheurs ont mené deux études en ligne. Dans la première, 220 participants découvraient une décision d'arbitrage incorrecte, attribuée soit à un système d'IA, soit à une personne. L'erreur était identique dans les deux cas. La seconde étude, avec 300 autres participants, ne portait que sur une erreur attribuée à l'IA.",
+  "L'erreur de l'IA a davantage déçu les attentes, entamé la confiance et réduit l'envie de s'en remettre à elle que la même erreur commise par un humain. Dans la seconde étude, plus les attentes étaient déçues, plus la confiance s'effritait et moins les participants étaient prêts à compter sur le système."
+ ],
+ "a_retenir": [
+  "Une même erreur est jugée plus sévèrement quand elle vient d'une IA.",
+  "La déception des attentes va de pair avec une perte de confiance.",
+  "La première étude compare IA et humain, la seconde ne porte que sur l'IA."
+ ],
+ "limites": "Les auteurs précisent que leurs deux études n'établissent pas un enchaînement psychologique de cause à effet. Le scénario se limite à une erreur d'arbitrage.",
+ "ajoute_le": "2026-12-30"
+}

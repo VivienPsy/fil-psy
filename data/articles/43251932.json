@@ -1,0 +1,38 @@
+{
+ "pmid": "43251932",
+ "titre_original": "Burden of Depression and Predictors Among Prison Inmates in Ethiopia: A Systematic Review and Meta-Analysis",
+ "revue": "Depress Anxiety",
+ "revue_complete": "Depression and anxiety",
+ "auteurs": [
+  "Gezie H",
+  "Tigabu D",
+  "Wondifraw EB",
+  "Abebaw N",
+  "Gelaye H"
+ ],
+ "types": [
+  "Journal Article",
+  "Systematic Review",
+  "Meta-Analysis",
+  "Review"
+ ],
+ "langue": "eng",
+ "date_pubmed": "2026-12-29",
+ "doi": "10.1155/da/2305107",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/43251932/",
+ "rubrique": "sante-mentale",
+ "type_etude": "méta-analyse",
+ "titre": "En Éthiopie, plus d'un détenu sur deux présente une dépression",
+ "chapo": "Une synthèse de 28 études estime que 54 % des personnes incarcérées en Éthiopie sont touchées. Le manque de soutien social fait partie des facteurs associés.",
+ "paragraphes": [
+  "La dépression est l'un des troubles psychiques les plus fréquents en prison. Pour en mesurer l'ampleur en Éthiopie, des chercheurs ont rassemblé les études disponibles dans plusieurs bases de données et dans les archives d'institutions. Leur méta-analyse, qui combine les résultats de plusieurs travaux, réunit 28 études et 11 939 détenus.",
+  "La part de détenus touchés est estimée à 54 %, avec une marge d'incertitude allant de 48 à 60 %. Quatre situations sont associées à une dépression plus fréquente : ne pas avoir d'activité rémunératrice en prison, souffrir d'une maladie chronique, recevoir peu de soutien social et avoir des idées suicidaires. Les auteurs appellent les autorités à mieux prendre en compte la santé mentale des personnes détenues."
+ ],
+ "a_retenir": [
+  "La dépression toucherait un peu plus d'un détenu sur deux.",
+  "L'absence d'activité rémunératrice et le manque de soutien y sont associés.",
+  "Ces liens ne disent pas ce qui vient en premier."
+ ],
+ "limites": "Le résumé ne précise pas de limites. L'estimation concerne les prisons éthiopiennes et ne peut pas être étendue à d'autres pays. Les facteurs relevés sont des associations, pas des causes démontrées.",
+ "ajoute_le": "2026-12-30"
+}
