@@ -1,0 +1,37 @@
+{
+ "pmid": "43251962",
+ "titre_original": "Effects of Transcranial Direct Current Stimulation on Anxiety Symptoms and Neurophysiological Markers: A Randomized Controlled Trial",
+ "revue": "Depress Anxiety",
+ "revue_complete": "Depression and anxiety",
+ "auteurs": [
+  "de Moraes F",
+  "Benvindo VHV",
+  "Nonohay R",
+  "Andrade FRT",
+  "Brunoni AR",
+  "de Almeida RMM"
+ ],
+ "types": [
+  "Journal Article",
+  "Randomized Controlled Trial"
+ ],
+ "langue": "eng",
+ "date_pubmed": "2026-12-29",
+ "doi": "10.1155/da/3647472",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/43251962/",
+ "rubrique": "sante-mentale",
+ "type_etude": "essai randomisé",
+ "titre": "Anxiété : la stimulation électrique du cerveau à domicile ne fait pas mieux qu'un placebo",
+ "chapo": "Dans un essai mené auprès de 60 adultes, l'anxiété a diminué autant avec une stimulation fictive qu'avec la vraie. Certains signaux du corps et du cerveau ont toutefois évolué différemment.",
+ "paragraphes": [
+  "La stimulation transcrânienne à courant continu envoie un courant électrique de faible intensité à travers le crâne. Peu coûteuse, elle pourrait s'utiliser à domicile. Pour tester son intérêt, des chercheurs ont réparti au hasard 60 adultes ayant des symptômes d'anxiété marqués entre une vraie stimulation et une stimulation fictive. Chacun a suivi 20 séances de 20 minutes en 4 semaines, presque toutes chez soi avec un suivi à distance.",
+  "L'anxiété a baissé dans les deux groupes, sans avantage pour la vraie stimulation. Il en va de même pour les autres mesures psychologiques, dont la dépression et le sommeil. En revanche, la variabilité du rythme cardiaque et l'activité électrique du cerveau ont évolué différemment selon le groupe. Ces résultats sont exploratoires, et leur intérêt pour les patients reste à établir."
+ ],
+ "a_retenir": [
+  "La stimulation réelle n'a pas réduit l'anxiété plus que la stimulation fictive.",
+  "Le traitement à domicile s'est révélé faisable.",
+  "Les changements physiologiques observés doivent être confirmés."
+ ],
+ "limites": "L'essai compte 30 personnes par groupe. Les auteurs demandent des essais plus puissants avant de s'appuyer sur ces marqueurs biologiques pour guider un traitement.",
+ "ajoute_le": "2026-12-30"
+}

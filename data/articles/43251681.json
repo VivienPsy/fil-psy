@@ -1,0 +1,38 @@
+{
+ "pmid": "43251681",
+ "titre_original": "Symptom-Level Antidepressant Response of Psilocybin in the Treatment of Depression: Exploratory Outcomes From a Randomized Controlled Trial",
+ "revue": "Acta Psychiatr Scand",
+ "revue_complete": "Acta psychiatrica Scandinavica",
+ "auteurs": [
+  "López EA",
+  "Hieronymus F",
+  "Yngwe H",
+  "Edvall N",
+  "Beckman M",
+  "Ekman CJ",
+  "Tiger M",
+  "Lundberg J"
+ ],
+ "types": [
+  "Journal Article"
+ ],
+ "langue": "eng",
+ "date_pubmed": "2026-12-29",
+ "doi": "10.1111/acps.70161",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/43251681/",
+ "rubrique": "sante-mentale",
+ "type_etude": "analyse d'un essai randomisé",
+ "titre": "Psilocybine et dépression : une amélioration observée sur l'ensemble des symptômes",
+ "chapo": "Six semaines après une seule dose, les patients d'un petit essai allaient mieux que le groupe témoin sur tous les symptômes mesurés. L'analyse reste exploratoire.",
+ "paragraphes": [
+  "La psilocybine est une substance psychédélique étudiée contre la dépression. Des essais ont montré un effet global, mais on sait peu de choses de son action sur chaque symptôme. Des chercheurs ont donc repris les données d'un essai mené auprès de 35 patients souffrant de dépression caractérisée. Les participants recevaient une dose unique de 25 mg de psilocybine ou de la niacine, une vitamine servant de comparaison, avec un soutien psychothérapeutique dans les deux cas.",
+  "Six semaines plus tard, le groupe psilocybine montrait une amélioration plus grande sur tous les symptômes dépressifs mesurés, ainsi que sur la vie quotidienne et la qualité de vie. L'anxiété semblait réagir un peu moins. Comparée indirectement à d'autres essais, l'amélioration moyenne des symptômes était proche de celle obtenue avec des antidépresseurs courants, les ISRS."
+ ],
+ "a_retenir": [
+  "L'amélioration touche l'ensemble des symptômes dépressifs mesurés.",
+  "L'anxiété semble un peu moins sensible au traitement.",
+  "La comparaison avec les antidépresseurs est indirecte et reste fragile."
+ ],
+ "limites": "L'essai est très petit et le groupe témoin s'est peu amélioré, de façon inégale, ce qui complique l'interprétation. Les auteurs parlent d'une analyse exploratoire, sans pouvoir exclure des différences importantes d'un symptôme à l'autre.",
+ "ajoute_le": "2026-12-30"
+}
