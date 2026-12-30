@@ -1,0 +1,35 @@
+{
+ "pmid": "43250530",
+ "titre_original": "Assessing and Addressing OBGYN Resident Burnout Through a System of Wellbeing",
+ "revue": "J Surg Educ",
+ "revue_complete": "Journal of surgical education",
+ "auteurs": [
+  "Girald-Berlingeri S",
+  "Thomas AS",
+  "Hunter B",
+  "Buery-Joyner S"
+ ],
+ "types": [
+  "Journal Article"
+ ],
+ "langue": "eng",
+ "date_pubmed": "2026-12-28",
+ "doi": "10.1016/j.jsurg.2026.104318",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/43250530/",
+ "rubrique": "travail",
+ "type_etude": "étude avant-après",
+ "titre": "Burn-out des internes : un recul observé après des mesures sur l'organisation du travail",
+ "chapo": "Dans un service hospitalier américain de gynécologie-obstétrique, la part d'internes en burn-out est passée de 58,4 % à 20,8 % en deux ans, pendant le déploiement d'un programme de bien-être.",
+ "paragraphes": [
+  "Le burn-out, ou épuisement professionnel, touche fortement les médecins en formation en gynécologie-obstétrique. À l'hôpital Inova Fairfax, une équipe a cherché à en mesurer l'ampleur et les causes liées à l'organisation, puis a mis en place un programme de bien-être visant ces facteurs. Les 24 internes ont rempli un questionnaire validé en mai 2023, avant le programme, puis un an et deux ans plus tard. Tous ont répondu à chaque fois.",
+  "Au départ, 58,4 % des internes étaient en burn-out, un peu plus que la moyenne nationale de la spécialité, établie à 55,7 %. Cette part est descendue à 37,5 % en 2024, un écart qui n'était pas statistiquement significatif. En 2025, elle atteignait 20,8 %, et la différence avec 2023 était cette fois significative.",
+  "Les auteurs notent que cette baisse, accompagnée d'une amélioration de facteurs liant travail et vie personnelle, est survenue au moment où le programme changeait d'approche. Il est passé d'actions centrées sur la résilience individuelle à des interventions portant sur l'organisation. Cette coïncidence dans le temps ne suffit cependant pas à établir que le programme explique le recul observé."
+ ],
+ "a_retenir": [
+  "La part d'internes en burn-out est passée de 58,4 % en 2023 à 20,8 % en 2025.",
+  "La baisse mesurée après un an n'était pas statistiquement significative.",
+  "Le recul coïncide avec des mesures portant sur l'organisation, sans preuve de cause à effet."
+ ],
+ "limites": "L'étude porte sur un seul programme de 24 internes, sans groupe de comparaison suivi en parallèle. Le groupe changeait aussi chaque année, 6 internes diplômés étant remplacés par 6 nouveaux.",
+ "ajoute_le": "2026-12-30"
+}

@@ -1,0 +1,34 @@
+{
+ "pmid": "43250425",
+ "titre_original": "Temporal cueing improves auditory perception with no evidence for attentional tradeoffs",
+ "revue": "Cognition",
+ "revue_complete": "Cognition",
+ "auteurs": [
+  "Wang J",
+  "Conroy C",
+  "Denison RN"
+ ],
+ "types": [
+  "Journal Article"
+ ],
+ "langue": "eng",
+ "date_pubmed": "2026-12-28",
+ "doi": "10.1016/j.cognition.2026.106787",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/43250425/",
+ "rubrique": "cognition",
+ "type_etude": "étude expérimentale",
+ "titre": "Savoir quand écouter améliore l'audition, sans perte mesurée aux autres instants",
+ "chapo": "Orienter son attention vers le bon moment aide à distinguer un son. Contrairement à ce qui est observé pour la vision, ce gain ne semble pas se payer à un autre instant.",
+ "paragraphes": [
+  "Un indice temporel, qui annonce à quel moment un événement va survenir, aide à concentrer son attention. Pour la vision, ce gain a un prix : la perception baisse aux autres moments. Des chercheurs ont voulu savoir si l'audition obéissait à la même contrainte. Les participants devaient reconnaître le sens de variation de la fréquence d'un son parmi deux sons successifs, séparés de 250 ms, en dirigeant leur attention vers l'un des deux instants ou vers les deux.",
+  "L'attention a amélioré la distinction des sons uniquement pour le premier instant. Elle pouvait ensuite se maintenir pendant l'intervalle, sans que les chercheurs trouvent d'indice d'un compromis entre les deux moments. Rendre les caractéristiques du son plus incertaines a modifié les performances globales, mais n'a pas changé l'effet de l'attention ni fait apparaître de perte.",
+  "L'équipe a ensuite comparé ces résultats aux données antérieures d'une tâche visuelle très proche. L'attention portée au bon moment améliorait la perception dans les deux sens, mais seule la vision montrait un compromis à cette échelle de temps. Selon les auteurs, ces résultats suggèrent que les contraintes temporelles de l'attention dépendent du sens sollicité."
+ ],
+ "a_retenir": [
+  "Diriger son attention vers le bon moment améliore la distinction des sons.",
+  "Dans cette tâche, le gain n'apparaît que pour le premier des deux instants.",
+  "Un compromis entre instants est observé pour la vision, pas pour l'audition."
+ ],
+ "limites": "Le résumé ne précise ni les limites ni le nombre de participants. Les résultats portent sur une tâche précise, avec des sons séparés de 250 ms, et l'absence d'indice de compromis ne prouve pas qu'il n'en existe jamais.",
+ "ajoute_le": "2026-12-30"
+}

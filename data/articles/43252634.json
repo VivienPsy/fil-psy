@@ -1,0 +1,41 @@
+{
+ "pmid": "43252634",
+ "titre_original": "[Evaluating the effectiveness of Braille reading in the medical rehabilitation of patients with post-stroke cognitive impairment]",
+ "revue": "Zh Nevrol Psikhiatr Im S S Korsakova",
+ "revue_complete": "Zhurnal nevrologii i psikhiatrii imeni S.S. Korsakova",
+ "auteurs": [
+  "Kozlov NR",
+  "Prokopenko SV",
+  "Kabysh SS",
+  "Vorona SA",
+  "Ilyenkova TN",
+  "Gorlova ER",
+  "Gviniashvili LO",
+  "Kopytova VE"
+ ],
+ "types": [
+  "Journal Article",
+  "Randomized Controlled Trial",
+  "English Abstract"
+ ],
+ "langue": "rus",
+ "date_pubmed": "2026-12-29",
+ "doi": "10.17116/jnevro202612612287",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/43252634/",
+ "rubrique": "neuropsychologie",
+ "type_etude": "essai randomisé",
+ "titre": "Après un AVC, la lecture du braille accompagne une amélioration des fonctions cognitives",
+ "chapo": "Dans un petit essai, des séances de lecture tactile du braille ont donné des progrès cognitifs plus marqués qu'un entraînement sur ordinateur. Ils se maintenaient trois mois plus tard.",
+ "paragraphes": [
+  "Un accident vasculaire cérébral (AVC) peut laisser des troubles cognitifs. Des chercheurs ont testé une piste inhabituelle pour la rééducation : la lecture du braille, qui sollicite le toucher et la perception des mouvements. Quarante patients en phase de récupération après un AVC ischémique, dû à l'interruption de la circulation sanguine dans une partie du cerveau, ont été répartis au hasard en deux groupes. Leur âge médian était de 69 ans.",
+  "Le premier groupe pratiquait la lecture du braille dans le cadre d'un programme complet de rééducation. Le second suivait un entraînement cognitif spécialisé sur ordinateur. Dans les deux cas, les séances duraient 20 minutes par jour, pendant 10 jours. Tous les patients participaient aussi à des séances de groupe avec un psychologue, destinées notamment à favoriser une attitude positive et la réinsertion sociale.",
+  "Les tests neuropsychologiques montrent une amélioration plus marquée et plus régulière dans le groupe braille que dans le groupe ordinateur. Les bénéfices cliniques persistaient trois mois après les séances. Dans leur conclusion, les auteurs restent plus mesurés : ils estiment que cette stimulation, intégrée à une rééducation complète, améliore l'état cognitif et n'est pas inférieure à l'entraînement spécialisé sur ordinateur."
+ ],
+ "a_retenir": [
+  "Quarante patients ont été répartis entre lecture du braille et entraînement sur ordinateur.",
+  "Les progrès cognitifs étaient plus marqués dans le groupe braille.",
+  "Les bénéfices étaient encore présents trois mois après les séances."
+ ],
+ "limites": "Le résumé ne précise pas de limites et ne chiffre pas l'ampleur des progrès. L'essai porte sur seulement quarante patients, qui suivaient tous une rééducation plus large : ces résultats demandent à être confirmés.",
+ "ajoute_le": "2026-12-30"
+}

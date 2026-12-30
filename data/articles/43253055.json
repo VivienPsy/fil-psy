@@ -1,0 +1,38 @@
+{
+ "pmid": "43253055",
+ "titre_original": "Loneliness in Opioid Agonist Treatment: A Cross-Sectional Study",
+ "revue": "J Dual Diagn",
+ "revue_complete": "Journal of dual diagnosis",
+ "auteurs": [
+  "Janke A",
+  "Fiore J",
+  "Strasser J",
+  "Dürsteler KM",
+  "Lang UE",
+  "Vogel M",
+  "Meyer M"
+ ],
+ "types": [
+  "Journal Article"
+ ],
+ "langue": "eng",
+ "date_pubmed": "2026-12-29",
+ "doi": "10.1080/15504263.2026.2783508",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/43253055/",
+ "rubrique": "social",
+ "type_etude": "étude transversale",
+ "titre": "Dépendance aux opioïdes : la solitude des patients est liée aux symptômes dépressifs",
+ "chapo": "Dans une clinique suisse, plus d'un quart des patients traités pour une dépendance aux opioïdes dépassent le seuil de solitude retenu. La fréquence des passages à la clinique n'y est pas associée.",
+ "paragraphes": [
+  "Les personnes dépendantes aux opioïdes sont souvent touchées par la solitude, mais on connaît mal la situation de celles qui suivent un traitement de substitution. Des chercheurs ont interrogé 102 patients d'une clinique suisse, traités par substitution classique ou par héroïne délivrée sous contrôle médical. Ils ont mesuré la solitude, la dépression, l'anxiété et le stress par questionnaires, et relevé les traumatismes de l'enfance, la douleur chronique et la qualité de vie.",
+  "Au total, 72,5 % des patients avaient un score de solitude supérieur à celui d'un échantillon représentatif de personnes non suivies. Et 26,5 % dépassaient le seuil fixé par les chercheurs pour parler de solitude, nettement au-dessus de la moyenne de la population générale. Être seul était associé à davantage de dépression, d'anxiété et de stress, à un âge plus jeune et à une moins bonne qualité de vie.",
+  "Les auteurs se demandaient aussi si emporter son traitement chez soi, ce qui donne plus d'autonomie mais réduit les contacts avec l'équipe soignante, jouait un rôle. Ils n'ont trouvé aucune association avec la solitude, pas plus qu'avec la fréquence de délivrance du traitement. Lorsque tous les facteurs étaient examinés ensemble, seuls les symptômes dépressifs restaient liés à la solitude. Les auteurs plaident pour leur repérage systématique dans les soins en addictologie."
+ ],
+ "a_retenir": [
+  "Parmi les patients interrogés, 26,5 % dépassaient le seuil de solitude retenu.",
+  "Seuls les symptômes dépressifs restaient liés à la solitude dans l'analyse d'ensemble.",
+  "Emporter son traitement chez soi n'était pas associé à la solitude."
+ ],
+ "limites": "Il s'agit d'une étude exploratoire, menée dans une seule clinique et à un seul moment. Elle ne permet pas de dire si la dépression précède la solitude ou l'inverse.",
+ "ajoute_le": "2026-12-30"
+}

@@ -1,0 +1,36 @@
+{
+ "pmid": "43254170",
+ "titre_original": "Dietary patterns and risk of incident depressive disorders in adults: A systematic review and meta-analysis of prospective observational studies",
+ "revue": "J Affect Disord",
+ "revue_complete": "Journal of affective disorders",
+ "auteurs": [
+  "Tavakoly R",
+  "Künzl C",
+  "Moosburner A",
+  "Anheyer D",
+  "Cramer H"
+ ],
+ "types": [
+  "Journal Article"
+ ],
+ "langue": "eng",
+ "date_pubmed": "2026-12-29",
+ "doi": "10.1016/j.jad.2026.122921",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/43254170/",
+ "rubrique": "sante-mentale",
+ "type_etude": "revue systématique et méta-analyse",
+ "titre": "L'alimentation méditerranéenne est associée à un risque plus faible de dépression",
+ "chapo": "Une synthèse d'études de suivi relie plusieurs modèles alimentaires, dont le régime méditerranéen, à un risque plus faible de dépression. Les auteurs jugent toutefois le niveau de certitude très bas.",
+ "paragraphes": [
+  "Que sait-on du lien entre la façon de manger et l'apparition d'une dépression ? Des chercheurs ont passé en revue les études qui suivent dans le temps des adultes sans dépression au départ et qui évaluent leur alimentation selon des modèles définis à l'avance. La recherche, menée dans cinq bases de données, va jusqu'au 30 novembre 2025. Sur les 43 publications retenues, 14 ont pu être réunies dans des calculs communs, appelés méta-analyses.",
+  "Les personnes les plus proches du régime méditerranéen présentaient un risque plus faible que celles qui s'en éloignaient le plus, avec un rapport de risque de 0,78 (une valeur inférieure à 1 indique un risque plus bas). La tendance est la même pour les régimes dits MIND (0,78) et DASH (0,85), ainsi que pour une alimentation végétale saine (0,90). À l'inverse, une alimentation dite pro-inflammatoire était associée à un risque plus élevé (1,29).",
+  "Tous les modèles ne donnent pas le même signal. Suivre les recommandations alimentaires américaines n'était pas associé de façon significative au risque de dépression, et le lien était tout juste protecteur pour les recommandations néerlandaises. Aucune association n'est apparue pour les recommandations japonaises. Les auteurs rappellent que leurs résultats sont des associations tirées d'études d'observation et appellent à les interpréter avec prudence."
+ ],
+ "a_retenir": [
+  "Les régimes méditerranéen, DASH, MIND et végétal sain sont associés à un risque plus faible de dépression.",
+  "Une alimentation pro-inflammatoire est associée à un risque plus élevé.",
+  "Ces études d'observation ne prouvent pas que l'alimentation soit la cause de la différence."
+ ],
+ "limites": "Toutes les études incluses présentaient un risque élevé de biais et la certitude des preuves est jugée très faible. Certains calculs ne reposent que sur 2 ou 3 études.",
+ "ajoute_le": "2026-12-30"
+}
