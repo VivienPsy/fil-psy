@@ -38,6 +38,7 @@
     liste.append(...trouves.slice(0, 60).map(carte));
   };
   champ.value = new URLSearchParams(location.search).get('q') || '';
+  if (!champ.value) champ.focus();
   champ.addEventListener('input', afficher);
   zone.querySelector('form').addEventListener('submit', e => { e.preventDefault(); afficher(); champ.blur(); });
   fetch('../recherche.json').then(r => { if (!r.ok) throw r; return r.json(); }).then(donnees => {
