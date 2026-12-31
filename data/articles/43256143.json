@@ -1,0 +1,40 @@
+{
+ "pmid": "43256143",
+ "titre_original": "Effects of Exergaming on Executive Functions in Children and Adolescents With Neurodevelopmental Disorders: A Three-Level Meta-Analysis",
+ "revue": "Alpha Psychiatry",
+ "revue_complete": "Alpha psychiatry",
+ "auteurs": [
+  "Wang P",
+  "He J",
+  "Su N",
+  "Wang H",
+  "Xiao Z",
+  "Zhong Z",
+  "Zhou R",
+  "Li D",
+  "Shangguan Y",
+  "Zhang C"
+ ],
+ "types": [
+  "Journal Article",
+  "Systematic Review"
+ ],
+ "langue": "eng",
+ "date_pubmed": "2026-12-30",
+ "doi": "10.31083/AP47880",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/43256143/",
+ "rubrique": "neuropsychologie",
+ "type_etude": "Méta-analyse",
+ "titre": "Troubles du neurodéveloppement : un bénéfice possible, mais incertain, des jeux vidéo actifs",
+ "chapo": "Les jeux vidéo qui font bouger pourraient améliorer modestement les fonctions exécutives de jeunes ayant un trouble du neurodéveloppement. Les preuves restent de faible qualité et aucun avantage clair n'apparaît face à d'autres activités.",
+ "paragraphes": [
+  "Les fonctions exécutives servent à se contrôler, à s'organiser et à s'adapter. Elles sont souvent fragilisées chez les enfants et adolescents ayant un trouble du neurodéveloppement. Des chercheurs ont examiné l'intérêt de l'exergaming, qui associe exercice physique et stimulation mentale dans un jeu. Leur méta-analyse, c'est-à-dire une mise en commun statistique d'études existantes, rassemble huit articles venus de cinq pays et 313 participants.",
+  "Dans l'ensemble, ces jeux étaient associés à une amélioration faible à modérée des fonctions exécutives. Les progrès concernaient surtout l'inhibition, soit la capacité à retenir une réponse automatique, et la flexibilité mentale, qui permet de passer d'une tâche à une autre. Les effets étaient les plus visibles en cas de trouble du spectre de l'autisme ou de trouble développemental de la coordination. En revanche, l'exergaming n'a pas montré d'avantage clair sur les autres interventions actives auxquelles il était comparé."
+ ],
+ "a_retenir": [
+  "Une amélioration faible à modérée est observée, surtout pour l'inhibition et la flexibilité mentale.",
+  "Aucune supériorité nette n'apparaît face à d'autres interventions actives."
+ ],
+ "limites": "Les auteurs jugent les preuves de faible qualité : les essais sont peu nombreux et leurs résultats très variables. Ils demandent une confirmation par des essais randomisés plus vastes et plus rigoureux.",
+ "ajoute_le": "2026-12-31"
+}

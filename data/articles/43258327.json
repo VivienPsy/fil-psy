@@ -1,0 +1,34 @@
+{
+ "pmid": "43258327",
+ "titre_original": "Mapping connections among childhood and adulthood adversity, collective stressors, and mental health symptoms: A network analysis approach",
+ "revue": "Soc Sci Med",
+ "revue_complete": "Social science & medicine (1982)",
+ "auteurs": [
+  "Yan X",
+  "Holman EA",
+  "Silver RC",
+  "Garfin DR"
+ ],
+ "types": [
+  "Journal Article"
+ ],
+ "langue": "eng",
+ "date_pubmed": "2026-12-30",
+ "doi": "10.1016/j.socscimed.2026.119988",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/43258327/",
+ "rubrique": "social",
+ "type_etude": "Enquête nationale, analyse en réseau",
+ "titre": "Épreuves personnelles et mal-être : les tensions collectives apparaissent comme un maillon",
+ "chapo": "Chez 4260 adultes américains, les épreuves de la vie ne sont pas directement reliées aux symptômes de détresse. Le lien passe par la façon dont chacun perçoit les crises collectives, en particulier la polarisation politique.",
+ "paragraphes": [
+  "Maltraitance, maladie, perte d'un proche : les épreuves individuelles surviennent souvent ensemble, et sur fond d'attentats, d'instabilité géopolitique ou de crises économiques. Des chercheurs ont voulu voir comment ces éléments s'articulent avec la santé mentale. Ils ont utilisé les réponses d'un échantillon national de 4260 adultes aux États-Unis et une analyse en réseau, une méthode qui cartographie les liens entre de nombreux éléments. Douze symptômes d'anxiété, de dépression, de somatisation et de colère étaient pris en compte.",
+  "La maltraitance était l'épreuve la plus fortement reliée aux autres, dans l'enfance comme à l'âge adulte. Dans le réseau complet, les épreuves individuelles et les symptômes n'étaient pas directement corrélés. Ils étaient reliés par la perception des sources de stress collectives, parmi lesquelles la polarisation politique occupait une place particulièrement centrale. Côté symptômes, le désespoir faisait le plus fortement le pont avec le reste du réseau, devant la peur et le sentiment de ne rien valoir."
+ ],
+ "a_retenir": [
+  "Les épreuves personnelles et les symptômes actuels sont reliés par la perception des crises collectives.",
+  "La polarisation politique est un élément particulièrement central de ce réseau.",
+  "Le désespoir est le symptôme le plus fortement relié aux autres éléments."
+ ],
+ "limites": "Le résumé ne précise pas de limites. Cette étude d'observation, fondée sur un questionnaire, décrit des associations et ne permet pas de dire que les tensions collectives provoquent les symptômes.",
+ "ajoute_le": "2026-12-31"
+}

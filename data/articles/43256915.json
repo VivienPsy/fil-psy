@@ -1,0 +1,33 @@
+{
+ "pmid": "43256915",
+ "titre_original": "Effectiveness of Internet-delivered cognitive behavioural therapy in depressed older adults: A systematic review and meta-analysis",
+ "revue": "Aust N Z J Psychiatry",
+ "revue_complete": "The Australian and New Zealand journal of psychiatry",
+ "auteurs": [
+  "Brodie S",
+  "Hillen M",
+  "Cadd M"
+ ],
+ "types": [
+  "Journal Article",
+  "Review"
+ ],
+ "langue": "eng",
+ "date_pubmed": "2026-12-30",
+ "doi": "10.1177/00048674261519027",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/43256915/",
+ "rubrique": "psychotherapies",
+ "type_etude": "Revue systématique et méta-analyse",
+ "titre": "Dépression des personnes âgées : les TCC en ligne montrent des résultats encourageants",
+ "chapo": "Six essais randomisés réunissant 495 participants âgés indiquent une baisse des symptômes dépressifs plus marquée avec une thérapie cognitivo-comportementale suivie par internet. Les résultats varient cependant beaucoup d'une étude à l'autre.",
+ "paragraphes": [
+  "Les thérapies cognitivo-comportementales, ou TCC, travaillent sur les pensées et les comportements qui entretiennent le mal-être. Elles peuvent aussi être suivies par internet. Pour savoir si cette formule convient aux personnes âgées déprimées, des chercheurs ont recherché les essais randomisés qui la comparaient à un groupe témoin. Six essais, soit 495 participants au total, ont été retenus. Le critère principal était la baisse du score de dépression.",
+  "Cette baisse était plus importante dans les groupes suivant une TCC en ligne. Les participants de ces groupes étaient aussi plus nombreux à voir leur score diminuer de 50 % sur le PHQ-9, un questionnaire courant de mesure de la dépression, ou à passer sous un score de 9. Les auteurs parlent de résultats prometteurs, tout en soulignant les différences notables entre les études, notamment dans le type de programme et l'échelle de dépression utilisés."
+ ],
+ "a_retenir": [
+  "Dans les essais réunis, la TCC en ligne est associée à une baisse plus forte des symptômes que les groupes témoins.",
+  "Seuls six essais ont pu être retenus, avec des résultats hétérogènes."
+ ],
+ "limites": "Les programmes et les échelles de mesure différaient nettement d'un essai à l'autre. Les auteurs demandent d'autres études solides sur la durée idéale du traitement et sur l'adaptation des outils aux personnes ayant des troubles sensoriels.",
+ "ajoute_le": "2026-12-31"
+}

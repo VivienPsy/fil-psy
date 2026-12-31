@@ -1,0 +1,37 @@
+{
+ "pmid": "43258971",
+ "titre_original": "Effects of ketamine and esketamine on death, suicidal behaviour and suicidal ideation in psychiatric disorders: a systematic review and meta-analysis",
+ "revue": "BMJ Evid Based Med",
+ "revue_complete": "BMJ evidence-based medicine",
+ "auteurs": [
+  "Plöderl M",
+  "Cooper R",
+  "Walker T",
+  "Shah V",
+  "Horowitz M",
+  "Volkmann C",
+  "Moncrieff J"
+ ],
+ "types": [
+  "Journal Article"
+ ],
+ "langue": "eng",
+ "date_pubmed": "2026-12-30",
+ "doi": "10.1136/bmjebm-2025-114143",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/43258971/",
+ "rubrique": "sante-mentale",
+ "type_etude": "Revue systématique et méta-analyse",
+ "titre": "Kétamine : un effet bref sur les idées suicidaires, aucune preuve sur les passages à l'acte",
+ "chapo": "Une synthèse de 73 essais ne permet pas de conclure que la kétamine ou l'eskétamine préviennent les conduites suicidaires. Une baisse rapide des idées suicidaires est observée, mais elle s'estompe en quelques semaines.",
+ "paragraphes": [
+  "La kétamine et l'eskétamine, une molécule apparentée, ont été présentées comme capables de transformer la prévention du suicide. Pour le vérifier, des chercheurs ont réuni les essais randomisés qui les comparaient à un placebo, actif ou inerte, chez des personnes ayant un trouble psychiatrique. Leur analyse porte sur 73 essais et 5671 participants. La durée médiane du traitement et du suivi était de 27 jours, et 35 essais n'utilisaient qu'une seule dose.",
+  "Les conduites suicidaires ont concerné 1,63 % des participants sous kétamine ou eskétamine et 1,72 % sous placebo, un écart qui ne permet pas de conclure à un effet. Les idées suicidaires, elles, ont davantage diminué avec ces produits jusqu'à 4 semaines. L'effet était le plus net entre 12 et 24 heures, puis se réduisait jusqu'à devenir presque nul après 4 semaines. Pour l'eskétamine, il était déjà proche de zéro après 24 heures.",
+  "Les auteurs jugent la certitude des preuves faible ou très faible pour les conduites suicidaires, et faible ou modérée pour les idées suicidaires. Une analyse exploratoire ne suggère pas que des doses répétées fassent mieux qu'une dose unique. Selon eux, d'autres données sont nécessaires avant de se prononcer sur les conduites suicidaires."
+ ],
+ "a_retenir": [
+  "Les preuves sont insuffisantes pour dire que ces produits préviennent les conduites suicidaires.",
+  "La baisse des idées suicidaires est rapide mais de courte durée."
+ ],
+ "limites": "Les participants ont pu deviner quel traitement ils recevaient, ce qui a pu gonfler l'effet observé sur les idées suicidaires. Les auteurs signalent aussi des résultats publiés de façon sélective et des estimations imprécises.",
+ "ajoute_le": "2026-12-31"
+}
