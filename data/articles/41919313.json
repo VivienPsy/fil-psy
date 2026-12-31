@@ -1,0 +1,40 @@
+{
+ "pmid": "41919313",
+ "titre_original": "Parental violent offending and offspring suicidal behavior: a nationwide register-based study",
+ "revue": "Psychol Med",
+ "revue_complete": "Psychological medicine",
+ "auteurs": [
+  "Järvinen A",
+  "Fazel S",
+  "Kuja-Halkola R",
+  "Brikell I",
+  "Chang Z",
+  "D'Onofrio BM",
+  "Larsson H",
+  "Lichtenstein P",
+  "Latvala A"
+ ],
+ "types": [
+  "Journal Article",
+  "Research Support, Non-U.S. Gov't"
+ ],
+ "langue": "eng",
+ "date_pubmed": "2026-04-01",
+ "doi": "10.1017/S0033291726103717",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/41919313/",
+ "rubrique": "psychocriminologie",
+ "type_etude": "étude de registres",
+ "titre": "Parents condamnés pour violence : un risque suicidaire plus élevé chez leurs enfants",
+ "chapo": "En Suède, les personnes dont les deux parents ont été condamnés pour violence sont les plus exposées aux conduites suicidaires. Les auteurs appellent à les repérer plus tôt.",
+ "paragraphes": [
+  "On savait que la violence des parents et les conduites suicidaires de leurs enfants étaient liées, mais pas quels enfants étaient les plus exposés. Des chercheurs ont donc analysé les registres nationaux suédois, qui couvrent 2 956 465 personnes nées entre 1977 et 2010, ainsi que leurs parents. Ils ont comparé celles dont aucun, un seul ou les deux parents avaient été condamnés pour violence avant leurs 10 ans.",
+  "Quand les deux parents avaient été condamnés, 14,3 % des hommes et 16,6 % des femmes avaient eu une conduite suicidaire avant 30 ans. Cette part était de 4 à 4,5 % chez les personnes dont les parents n'avaient pas de condamnation. Plus les difficultés s'accumulaient dans la famille, plus le risque montait. Des facteurs génétiques expliquaient une partie du lien, mais pas sa totalité."
+ ],
+ "a_retenir": [
+  "Le risque est le plus élevé quand les deux parents ont été condamnés pour violence.",
+  "Il augmente avec le nombre de difficultés présentes dans la famille.",
+  "La plupart des enfants concernés n'ont pas eu de conduite suicidaire."
+ ],
+ "limites": "Le résumé ne précise pas de limites. L'étude repose sur des registres et montre une association : elle ne prouve pas que la condamnation d'un parent soit la cause de ces conduites.",
+ "ajoute_le": "2026-12-31"
+}
