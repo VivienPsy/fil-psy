@@ -2,7 +2,9 @@
 import base64
 import datetime
 import json
+import re
 import shutil
+import unicodedata
 from html import escape
 from pathlib import Path
 
@@ -27,6 +29,8 @@ FIGURES = {
         f'<circle cx="{x}" cy="{y}" r="8"/>' for x in (28, 52, 88, 112, 148, 172) for y in (40, 80, 120, 160)) + "</g>",
     # Müller-Lyer : deux segments de même longueur
     "travail": '<g fill="none" stroke="currentColor" stroke-width="7"><path d="M40 66H160M60 46L40 66L60 86M140 46L160 66L140 86M40 142H160M20 122L40 142L20 162M180 122L160 142L180 162"/></g>',
+    # Mouvement apparent : la même balle vue à cinq instants forme un rebond
+    "sport": '<path d="M20 168H180" stroke="currentColor" stroke-width="5"/><g fill="currentColor"><circle cx="30" cy="60" r="7"/><circle cx="52" cy="106" r="9"/><circle cx="82" cy="151" r="12"/><circle cx="116" cy="88" r="14"/><circle cx="160" cy="48" r="17"/></g>',
     # Une onde qui se calme
     "emotions": '<g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"><path d="M16 100C24 20 36 20 44 100S64 180 72 100S90 48 98 100S114 140 122 100S136 80 144 100S158 106 184 100"/></g>',
 }
@@ -53,6 +57,15 @@ try{localStorage.setItem('theme',r.dataset.theme)}catch{}})}</script>"""
 BOUTON_THEME = """<button class="theme" type="button"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path class="lune" d="M20 14.5A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z" stroke-linejoin="round"/><g class="soleil"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></g></svg><span class="lune">Mode sombre</span><span class="soleil">Mode clair</span></button>"""
 
 
+LOUPE = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L20.500 20.500"/></svg>'
+
+
+def mots(texte):
+    """Mots sans accents ni majuscules, comme dans recherche.js."""
+    plat = unicodedata.normalize("NFD", texte.lower().replace("\u0153", "oe"))
+    return re.findall("[a-z0-9]+", "".join(c for c in plat if not unicodedata.combining(c)))
+
+
 class Rendu:
     """Produit les pages. `lien(cle)` donne l'adresse d'une page depuis la page en cours."""
 
@@ -67,10 +80,32 @@ class Rendu:
             for s, r in self.rub.items())
         return f'<nav aria-label="Rubriques"><div class="large">{liens}</div></nav>'
 
-    def cadre(self, contenu, actif=""):
+    def formulaire(self):
+        adresse = self.lien("recherche")
+        return (f'<form class="recherche" role="search" action="{adresse}"><input type="search" name="q" aria-label="Rechercher un article" '
+                f'placeholder="Rechercher" autocomplete="off"><button type="submit" aria-label="Rechercher">{LOUPE}</button></form>') if adresse else ""
+
+    def recherche(self):
+        return self.cadre(f"""<div class="recherche-page"><h1>Rechercher un article</h1>{self.formulaire()}
+<p class="bilan" role="status"></p><noscript><p>La recherche a besoin de JavaScript. Les rubriques restent accessibles dans le menu.</p></noscript><div class="liste"></div></div>
+<script src="{self.lien('recherche.js')}"></script>""", recherche=False)
+
+    def index(self):
+        """Données de la recherche : de quoi afficher chaque article, et ses mots sans répétition."""
+        lignes = []
+        for a in self.articles:
+            rubrique = self.rub[a["rubrique"]]["nom"]
+            tout = [a["titre"], a["chapo"], *a["paragraphes"], *a["a_retenir"], a["limites"], rubrique, a["type_etude"],
+                    a["titre_original"], a["revue"], a.get("revue_complete") or "", *a["auteurs"], a["pmid"]]
+            lignes.append({"u": chemin("a-" + a["pmid"]), "t": a["titre"], "c": a["chapo"], "r": rubrique,
+                           "m": f"{a['type_etude'][:1].upper()}{a['type_etude'][1:]}, {a['revue']}",
+                           "x": " ".join(dict.fromkeys(mots(" ".join(tout))))})
+        return lignes
+
+    def cadre(self, contenu, actif="", recherche=True):
         c = self.c
         return f"""<a class="saut" href="#contenu">Aller au contenu</a>
-<header><div class="large"><a class="nom" href="{self.lien('accueil')}">{escape(c['nom'])}</a><p class="devise">{escape(c['devise'])}</p>{BOUTON_THEME}</div></header>
+<header><div class="large"><a class="nom" href="{self.lien('accueil')}">{escape(c['nom'])}</a><p class="devise">{escape(c['devise'])}</p>{self.formulaire() if recherche else ""}{BOUTON_THEME}</div></header>
 {self.nav(actif)}
 <main id="contenu" class="large">{contenu}</main>
 <footer><div class="large"><p>Articles rédigés automatiquement par une IA à partir des résumés publiés sur PubMed. Ils informent et ne remplacent pas l'avis d'un professionnel de santé.</p><nav aria-label="Informations"><a class="lien" href="{self.lien('a-propos')}">Comment ce site est fait</a>{self.lien_flux()}</nav></div></footer>"""
@@ -134,7 +169,7 @@ class Rendu:
     def a_propos(self):
         return self.cadre(f"""<div class="texte"><h1>Comment ce site est fait</h1>
 <p>{escape(self.c['nom'])} suit les nouvelles études de psychologie référencées sur PubMed, la base de données de la Bibliothèque nationale de médecine des États-Unis.</p>
-<h2>Le choix des études</h2><p>Chaque jour, un programme cherche les nouveautés de chaque rubrique. Il leur donne une note selon la méthode, la réputation de la revue et le nombre de participants, puis garde les mieux classées, toutes rubriques confondues. Une rubrique peut donc rester sans nouveauté certains jours. Les méta-analyses, les essais randomisés et les revues scientifiques reconnues sont favorisés. Il écarte les études retirées, les protocoles sans résultat, les éditoriaux et les cas isolés.</p>
+<h2>Le choix des études</h2><p>Chaque jour, un programme cherche les nouveautés de chaque rubrique. Il leur donne une note selon la méthode, la réputation de la revue et le nombre de participants, puis garde les mieux classées, toutes rubriques confondues. Une rubrique peut donc rester sans nouveauté certains jours. Quand les nouveautés solides manquent, il complète avec des études plus anciennes, publiées à partir de {self.c['annee_minimale']}. Les méta-analyses, les essais randomisés et les revues scientifiques reconnues sont favorisés. Il écarte les études retirées, les protocoles sans résultat, les éditoriaux et les cas isolés.</p>
 <h2>La rédaction</h2><p>Une intelligence artificielle (Claude, d'Anthropic) lit le résumé en anglais et rédige un mini article en français. Un contrôle automatique refuse tout texte contenant un chiffre absent du résumé. Personne ne relit les articles avant leur mise en ligne : une erreur d'interprétation reste possible.</p>
 <h2>Avant de s'y fier</h2><p>Les articles reposent sur le résumé, pas sur l'étude complète. Le lien vers PubMed permet de vérifier à la source. Rien ici ne constitue un conseil médical ou psychologique.</p>
 <p>Ce site n'est ni affilié à PubMed ni approuvé par la Bibliothèque nationale de médecine.</p></div>""")
@@ -155,8 +190,10 @@ def chemin(cle):
         return ""
     if cle in ("flux",):
         return "flux.xml"
-    if cle == "a-propos":
-        return "a-propos/"
+    if cle == "recherche.js":
+        return cle
+    if cle in ("a-propos", "recherche"):
+        return cle + "/"
     if cle.startswith("a-"):
         return f"etude/{cle[2:]}/"
     slug, _, page = cle[2:].rpartition("-")
@@ -171,6 +208,7 @@ def construire(config, articles, sortie, url_site=""):
     for f in (ICI / "polices").iterdir():
         shutil.copy(f, sortie / "polices" / f.name)
     (sortie / "style.css").write_text(polices(lambda f: f"polices/{f}") + (ICI / "style.css").read_text("utf-8"), "utf-8")
+    shutil.copy(ICI / "recherche.js", sortie / "recherche.js")
     prefixe = [""]
     r = Rendu(config, articles, lambda cle: prefixe[0] + chemin(cle) or "./")
 
@@ -191,9 +229,11 @@ def construire(config, articles, sortie, url_site=""):
         dossier.mkdir(parents=True, exist_ok=True)
         (dossier / "index.html").write_text(page, "utf-8")
 
+    (sortie / "recherche.json").write_text(json.dumps(r.index(), ensure_ascii=False, separators=(",", ":")), "utf-8")
     nom, cles = config["nom"], []
     pages = [("accueil", f"{nom} - {config['devise']}", config["devise"], r.accueil),
-             ("a-propos", f"Comment ce site est fait - {nom}", "Sélection, rédaction et limites", r.a_propos)]
+             ("a-propos", f"Comment ce site est fait - {nom}", "Sélection, rédaction et limites", r.a_propos),
+             ("recherche", f"Rechercher un article - {nom}", "Recherche par mots-clés dans tous les articles", r.recherche)]
     for s, rub in r.rub.items():
         for p in range(1, nb_pages(r.de_rubrique(s)) + 1):
             pages.append((f"r-{s}" + (f"-{p}" if p > 1 else ""), f"{rub['nom']} - {nom}", rub["resume"],
@@ -229,7 +269,7 @@ def construire(config, articles, sortie, url_site=""):
 
 def apercu(config, articles, sortie):
     """Tout le site dans un seul fichier, pour le montrer avant la mise en ligne."""
-    r = Rendu(config, articles, lambda cle: "" if cle == "flux" else "#" + cle)
+    r = Rendu(config, articles, lambda cle: "" if cle in ("flux", "recherche") else "#" + cle)
     vues = {"accueil": r.accueil(), "a-propos": r.a_propos()}
     vues.update({f"r-{s}": r.rubrique(s) for s in r.rub})
     vues.update({f"a-{a['pmid']}": r.article(a) for a in r.articles})

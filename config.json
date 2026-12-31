@@ -2,12 +2,15 @@
   "nom": "Le Fil Psy",
   "devise": "La recherche en psychologie, résumée en français chaque jour",
   "articles_par_jour": 8,
+  "articles_jour_riche": 10,
+  "note_jour_riche": 4.5,
   "maximum_par_rubrique": 2,
   "note_minimale": 3,
   "jours_de_recherche": 7,
   "date_debut": "2026-12-29",
   "annee_minimale": 2026,
-  "candidats_par_jour": 12,
+  "candidats_par_jour": 14,
+  "reserve_ancienne": 4,
   "modele": "claude-opus-5-6",
   "revues_majeures": [
     "JAMA Psychiatry",
@@ -150,7 +153,13 @@
     "British Journal of Clinical Psychology",
     "Behavioral and Brain Sciences",
     "Psychology and Aging",
-    "International Journal of Clinical and Health Psychology"
+    "International Journal of Clinical and Health Psychology",
+    "Psychology of Sport and Exercise",
+    "Journal of Sport & Exercise Psychology",
+    "British Journal of Sports Medicine",
+    "Sports Medicine",
+    "Scandinavian Journal of Medicine & Science in Sports",
+    "Journal of Sport and Health Science"
   ],
   "rubriques": [
     {
@@ -200,6 +209,12 @@
       "nom": "Émotions et bien-être",
       "resume": "Ressentir, réguler, aller mieux",
       "requete": "(emotion[ti] OR emotions[ti] OR \"emotion regulation\"[ti] OR \"well-being\"[ti] OR happiness[ti] OR resilience[ti] OR \"self-compassion\"[ti] OR gratitude[ti]) AND (psychological[tiab] OR psychology[tiab] OR participants[tiab])"
+    },
+    {
+      "slug": "sport",
+      "nom": "Sport",
+      "resume": "Motivation, mental, activité physique",
+      "requete": "((athlete[ti] OR athletes[ti] OR athletic[ti] OR sport[ti] OR sports[ti] OR \"physical activity\"[ti] OR exercise[ti] OR runners[ti] OR football[ti] OR soccer[ti] OR players[ti] OR coaches[ti] OR esports[ti]) AND (psychological[tiab] OR psychology[tiab] OR \"mental health\"[tiab] OR motivation[tiab] OR anxiety[tiab] OR \"self-efficacy\"[tiab] OR burnout[tiab] OR \"mental toughness\"[tiab])) OR \"sport psychology\"[tiab] OR \"Psychology of sport and exercise\"[ta] OR \"Journal of sport & exercise psychology\"[ta]"
     }
   ]
 }

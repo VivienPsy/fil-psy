@@ -61,11 +61,18 @@ class Tests(unittest.TestCase):
         choisis = [a["pmid"] for a in pubmed.classer(notes, CONFIG)]
         self.assertEqual(choisis, ["s0", "s1", "s2", "t"])
 
+    def test_limite_du_jour(self):
+        solides = [{"note": 4.5}] * 10
+        self.assertEqual(pubmed.limite_du_jour(solides, CONFIG), 10)
+        self.assertEqual(pubmed.limite_du_jour(solides[1:] + [{"note": 4.4}] * 3, CONFIG), 8)
+
     def test_date_debut(self):
         config = {**CONFIG, "note_minimale": 0}
         with mock.patch.object(pubmed, "chercher", return_value=["123"]), mock.patch.object(pubmed, "_appel", return_value=XML):
             self.assertEqual(pubmed.collecter({**config, "date_debut": "2026-12-05"}, [])[0]["pmid"], "123")
-            self.assertEqual(pubmed.collecter({**config, "date_debut": "2026-12-06"}, []), [])
+            avant = pubmed.collecter({**config, "date_debut": "2026-12-06"}, [])
+            self.assertEqual([a.get("ancienne") for a in avant], [True])
+            self.assertEqual(pubmed.collecter({**config, "date_debut": "2026-12-06"}, ["123"]), [])
 
     def test_controle_des_chiffres(self):
         self.assertEqual(redaction.verifier(RED, self.article, CONFIG)["chapo"], "Chez 1 234 adultes...")
@@ -95,6 +102,10 @@ class Tests(unittest.TestCase):
                     if not lien.startswith("http"):
                         cible = (page.parent / lien).resolve()
                         self.assertTrue((cible / "index.html").exists() if cible.is_dir() else cible.exists(), f"{page} -> {lien}")
+            index = json.loads((sortie / "recherche.json").read_text("utf-8"))
+            self.assertEqual(len(index), 65)
+            self.assertTrue((sortie / index[0]["u"] / "index.html").exists())
+            self.assertEqual(site.mots("L'Été, c\u0153ur"), ["l", "ete", "coeur"])
             self.assertTrue((sortie / "rubrique/emotions/3/index.html").exists())
             self.assertIn("https://exemple.fr/psy/etude/1/", (sortie / "sitemap.xml").read_text())
 

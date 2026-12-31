@@ -36,7 +36,7 @@ def publier(article, red):
         ecarter(article["pmid"], red["motif"] or "hors sujet")
         return False
     # Le résumé d'origine appartient à son éditeur : il n'est ni gardé ni republié.
-    fiche = {k: v for k, v in article.items() if k not in ("resume", "rubrique_proposee", "note")}
+    fiche = {k: v for k, v in article.items() if k not in ("resume", "rubrique_proposee", "note", "ancienne")}
     fiche.update({k: v for k, v in red.items() if k not in ("publiable", "motif")})
     fiche["ajoute_le"] = datetime.date.today().isoformat()
     ecrire_json(ARTICLES / f"{article['pmid']}.json", fiche)
@@ -48,15 +48,19 @@ def cmd_collecter(config):
     vus = {p.stem for p in ARTICLES.glob("*.json")} | set(lire_json(ECARTES, {}))
     choisis = pubmed.collecter(config, vus)
     ecrire_json(ATTENTE, choisis)
-    print(f"{len(choisis)} candidats :", dict(Counter(a["rubrique_proposee"] for a in choisis)))
+    print(f"{len(choisis)} candidats, dont {sum('ancienne' in a for a in choisis)} en réserve :", dict(Counter(a["rubrique_proposee"] for a in choisis)))
 
 
 def cmd_rediger(config):
     import anthropic
     client = anthropic.Anthropic(max_retries=4)
     erreurs, publies = 0, Counter()
-    for article in lire_json(ATTENTE, []):
-        if publies.total() >= config["articles_par_jour"]:
+    attente = lire_json(ATTENTE, [])
+    limite = pubmed.limite_du_jour(attente, config)
+    for article in attente:
+        if publies.total() >= limite:
+            break
+        if article.get("ancienne") and publies.total() >= config["articles_par_jour"]:
             break
         if publies[article["rubrique_proposee"]] >= config["maximum_par_rubrique"]:
             continue
@@ -80,17 +84,19 @@ def cmd_rediger(config):
 
 def cmd_consignes(config):
     """Affiche tout ce qu'il faut pour rédiger sans API : règles, format attendu et notices."""
+    attente = lire_json(ATTENTE, [])
     print(redaction.CONSIGNES)
     print("\nFORMAT : un fichier JSON {numéro PubMed: rédaction}, chaque rédaction suivant ce schéma :")
     print(json.dumps(redaction.schema(config), ensure_ascii=False))
     print(f"""
-CHOIX : les études sont classées de la plus solide à la moins solide, toutes rubriques confondues.
-- Publier au plus {config['articles_par_jour']} articles aujourd'hui, et au plus {config['maximum_par_rubrique']} par rubrique finale.
+CHOIX : les nouveautés viennent d'abord, de la plus solide à la moins solide, toutes rubriques confondues. Les études marquées RÉSERVE sont plus anciennes.
+- Publier au plus {pubmed.limite_du_jour(attente, config)} articles aujourd'hui, et au plus {config['maximum_par_rubrique']} par rubrique finale.
 - Suivre l'ordre, sauf si une étude manque de poids ou d'intérêt pour le public face à une autre, même d'une autre rubrique.
-- Ne jamais remplir une rubrique pour la remplir : elle peut rester vide. Mieux vaut publier moins que publier une étude faible.
+- Si les nouveautés retenues sont moins de {config['articles_par_jour']}, compléter jusqu'à {config['articles_par_jour']} avec la RÉSERVE, dans l'ordre. Ne jamais dépasser {config['articles_par_jour']} grâce à la réserve.
+- Ne jamais remplir une rubrique pour la remplir : elle peut rester vide. Une étude faible reste de côté, nouvelle ou ancienne.
 - Ne pas rédiger les études laissées de côté : elles restent en course quelques jours. Ne mettre publiable à false que pour une étude à écarter définitivement.""")
-    for article in lire_json(ATTENTE, []):
-        print(f"\n=== {article['pmid']} (note {article['note']})\n{redaction.notice(article, article['rubrique_proposee'])}")
+    for article in attente:
+        print(f"\n=== {article['pmid']} ({'RÉSERVE, ' if article.get('ancienne') else ''}note {article['note']})\n{redaction.notice(article, article['rubrique_proposee'])}")
 
 
 def cmd_importer(config, fichier):
