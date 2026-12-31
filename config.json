@@ -159,7 +159,18 @@
     "British Journal of Sports Medicine",
     "Sports Medicine",
     "Scandinavian Journal of Medicine & Science in Sports",
-    "Journal of Sport and Health Science"
+    "Journal of Sport and Health Science",
+    "Law and Human Behavior",
+    "Criminal Justice and Behavior",
+    "Legal and Criminological Psychology",
+    "Aggressive Behavior",
+    "Journal of Interpersonal Violence",
+    "Psychology of Violence",
+    "International Journal of Law and Psychiatry",
+    "Behavioral Sciences & the Law",
+    "International Journal of Forensic Mental Health",
+    "Journal of the American Academy of Psychiatry and the Law",
+    "International Journal of Offender Therapy and Comparative Criminology"
   ],
   "rubriques": [
     {
@@ -189,12 +200,14 @@
     {
       "slug": "developpement",
       "nom": "Enfance et adolescence",
+      "court": "Enfance",
       "resume": "Grandir, apprendre, être parent",
       "requete": "(children[ti] OR adolescents[ti] OR adolescence[ti] OR infants[ti] OR parenting[ti] OR childhood[ti]) AND (psychological[tiab] OR emotional[tiab] OR attachment[tiab] OR \"social development\"[tiab] OR \"cognitive development\"[tiab])"
     },
     {
       "slug": "social",
       "nom": "Psychologie sociale",
+      "court": "Social",
       "resume": "Relations, groupes, influence",
       "requete": "(\"social psychology\"[tiab] OR prejudice[ti] OR stereotypes[ti] OR loneliness[ti] OR \"social support\"[ti] OR \"romantic relationships\"[ti] OR prosocial[ti] OR \"social media\"[ti] OR conformity[ti]) AND (psychological[tiab] OR psychology[tiab] OR participants[tiab])"
     },
@@ -207,6 +220,7 @@
     {
       "slug": "emotions",
       "nom": "Émotions et bien-être",
+      "court": "Émotions",
       "resume": "Ressentir, réguler, aller mieux",
       "requete": "(emotion[ti] OR emotions[ti] OR \"emotion regulation\"[ti] OR \"well-being\"[ti] OR happiness[ti] OR resilience[ti] OR \"self-compassion\"[ti] OR gratitude[ti]) AND (psychological[tiab] OR psychology[tiab] OR participants[tiab])"
     },
@@ -215,6 +229,12 @@
       "nom": "Sport",
       "resume": "Motivation, mental, activité physique",
       "requete": "((athlete[ti] OR athletes[ti] OR athletic[ti] OR sport[ti] OR sports[ti] OR \"physical activity\"[ti] OR exercise[ti] OR runners[ti] OR football[ti] OR soccer[ti] OR players[ti] OR coaches[ti] OR esports[ti]) AND (psychological[tiab] OR psychology[tiab] OR \"mental health\"[tiab] OR motivation[tiab] OR anxiety[tiab] OR \"self-efficacy\"[tiab] OR burnout[tiab] OR \"mental toughness\"[tiab])) OR \"sport psychology\"[tiab] OR \"Psychology of sport and exercise\"[ta] OR \"Journal of sport & exercise psychology\"[ta]"
+    },
+    {
+      "slug": "psychocriminologie",
+      "nom": "Psychocriminologie",
+      "resume": "Violence, justice, victimes",
+      "requete": "((offender*[ti] OR offending[ti] OR reoffending[ti] OR recidivism[ti] OR crime[ti] OR criminal*[ti] OR prison*[ti] OR incarcerat*[ti] OR forensic[ti] OR delinquen*[ti] OR homicid*[ti] OR psychopath*[ti] OR \"intimate partner violence\"[ti] OR \"domestic violence\"[ti] OR \"sexual violence\"[ti] OR stalking[ti] OR radicalization[ti] OR eyewitness*[ti] OR \"police interview*\"[ti]) AND (psycholog*[tiab] OR \"mental health\"[tiab] OR \"mental disorder*\"[tiab] OR personality[tiab] OR empathy[tiab] OR trauma*[tiab] OR cognitive[tiab] OR behavior*[tiab])) NOT (psychopathology[ti] OR psychopathological[ti] OR DNA[ti] OR autopsy[ti] OR toxicolog*[ti])"
     }
   ]
 }

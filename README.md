@@ -33,7 +33,7 @@ La barre de recherche fonctionne dans le navigateur, sans service extérieur : `
 - `candidats_par_jour` : nombre de nouveautés lues par jour, remplaçants compris.
 - `reserve_ancienne` : nombre d'études plus anciennes (depuis `annee_minimale`) lues en plus, pour compléter jusqu'à `articles_par_jour` les jours creux.
 - `modele` : modèle Claude utilisé par la commande `rediger`.
-- `rubriques` : nom, description et recherche PubMed de chaque rubrique.
+- `rubriques` : nom, nom `court` pour le menu (facultatif), description et recherche PubMed de chaque rubrique.
 - `revues_majeures` et `revues_specialisees` : revues mises en avant dans la sélection, 5 et 3 points.
 
 Pour retirer un article, supprimer son fichier dans `data/articles` et ajouter son numéro PubMed dans `data/ecartes.json`, par exemple `{"43227012": "retiré"}`.

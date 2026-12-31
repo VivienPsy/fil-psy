@@ -31,6 +31,10 @@ FIGURES = {
     "travail": '<g fill="none" stroke="currentColor" stroke-width="7"><path d="M40 66H160M60 46L40 66L60 86M140 46L160 66L140 86M40 142H160M20 122L40 142L20 162M180 122L160 142L180 162"/></g>',
     # Mouvement apparent : la même balle vue à cinq instants forme un rebond
     "sport": '<path d="M20 168H180" stroke="currentColor" stroke-width="5"/><g fill="currentColor"><circle cx="30" cy="60" r="7"/><circle cx="52" cy="106" r="9"/><circle cx="82" cy="151" r="12"/><circle cx="116" cy="88" r="14"/><circle cx="160" cy="48" r="17"/></g>',
+    # Recherche visuelle : un seul trait diffère, l'oeil le trouve aussitôt
+    "psychocriminologie": '<g stroke="currentColor" stroke-width="9">' + "".join(
+        f'<path d="M{x} {y - 15}V{y + 15}"' + (f' transform="rotate(45 {x} {y})"' if (x, y) == (135, 78) else "") + "/>"
+        for x in (30, 65, 100, 135, 170) for y in (34, 78, 122, 166)) + "</g>",
     # Une onde qui se calme
     "emotions": '<g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"><path d="M16 100C24 20 36 20 44 100S64 180 72 100S90 48 98 100S114 140 122 100S136 80 144 100S158 106 184 100"/></g>',
 }
@@ -76,7 +80,7 @@ class Rendu:
 
     def nav(self, actif=""):
         liens = "".join(
-            f'<a href="{self.lien("r-" + s)}"{" aria-current=page" if s == actif else ""}>{escape(r["nom"])}</a>'
+            f'<a href="{self.lien("r-" + s)}"{" aria-current=page" if s == actif else ""}>{escape(r.get("court", r["nom"]))}</a>'
             for s, r in self.rub.items())
         return f'<nav aria-label="Rubriques"><div class="large">{liens}</div></nav>'
 
