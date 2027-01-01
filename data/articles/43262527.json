@@ -1,0 +1,36 @@
+{
+ "pmid": "43262527",
+ "titre_original": "Effects of exercise interventions on anxiety symptoms in adults: A bayesian three-level meta-analysis",
+ "revue": "PLoS One",
+ "revue_complete": "PloS one",
+ "auteurs": [
+  "Li C",
+  "Hong F",
+  "Wan Z",
+  "Kim D",
+  "Wang L"
+ ],
+ "types": [
+  "Journal Article"
+ ],
+ "langue": "eng",
+ "date_pubmed": "2026-12-31",
+ "doi": "10.1371/journal.pone.0365007",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/43262527/",
+ "rubrique": "sport",
+ "type_etude": "Méta-analyse",
+ "titre": "Exercice physique et anxiété : un bénéfice moyen, mais des preuves très incertaines",
+ "chapo": "En moyenne, l'exercice est associé à des scores d'anxiété plus bas chez l'adulte, selon 93 essais randomisés. Les résultats sont si dispersés que les auteurs refusent d'en tirer une règle générale.",
+ "paragraphes": [
+  "L'exercice peut-il atténuer les symptômes d'anxiété ? Les études existantes portent sur des publics, des programmes et des questionnaires très différents. Des chercheurs ont donc rassemblé 93 essais randomisés, dans lesquels les participants sont répartis au hasard entre les groupes, soit 6 558 adultes. Ils ont surtout vérifié si le résultat tenait lorsque l'on changeait la façon de calculer les effets ou que l'on retirait les études les plus atypiques.",
+  "En moyenne, l'exercice est associé à une baisse des scores d'anxiété, avec une taille d'effet de -0,97. Mais ce chiffre bouge selon les hypothèses de calcul, et il descend à -0,79 une fois sept résultats extrêmes écartés. Surtout, les effets sont extrêmement variables : pour une nouvelle étude, la fourchette attendue va d'un net bénéfice à une absence d'effet, voire à un effet inverse.",
+  "Le questionnaire utilisé pour mesurer l'anxiété est lui aussi lié à l'ampleur des effets observés. Les comparaisons entre types d'exercice, ou selon la gravité de l'anxiété au départ, restent imprécises. Les auteurs estiment donc que les données ne permettent pas de désigner une activité supérieure aux autres, ni une dose idéale, ni de prédire qui en profitera le plus."
+ ],
+ "a_retenir": [
+  "Sur 93 essais randomisés, l'exercice est associé en moyenne à moins de symptômes d'anxiété.",
+  "L'ampleur de l'effet change fortement d'une étude à l'autre et selon la méthode de calcul.",
+  "Aucun type d'exercice ni aucune dose ne se détache."
+ ],
+ "limites": "Les auteurs jugent le niveau de certitude global très faible. L'effet moyen ne peut pas être appliqué tel quel à toutes les situations.",
+ "ajoute_le": "2027-01-01"
+}

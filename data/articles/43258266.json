@@ -1,0 +1,37 @@
+{
+ "pmid": "43258266",
+ "titre_original": "Cognitive behavioral therapy for fatigue in people with multiple sclerosis: A systematic review and meta-analysis",
+ "revue": "Mult Scler Relat Disord",
+ "revue_complete": "Multiple sclerosis and related disorders",
+ "auteurs": [
+  "Alizadeh A",
+  "Lu A",
+  "Chertcoff AS",
+  "Marrie RA",
+  "Varela LB"
+ ],
+ "types": [
+  "Journal Article",
+  "Review"
+ ],
+ "langue": "eng",
+ "date_pubmed": "2026-12-30",
+ "doi": "10.1016/j.msard.2026.108292",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/43258266/",
+ "rubrique": "psychotherapies",
+ "type_etude": "Méta-analyse",
+ "titre": "Sclérose en plaques : l'effet des TCC sur la fatigue paraît limité à long terme",
+ "chapo": "Les thérapies cognitives et comportementales pourraient alléger la fatigue à court terme chez les personnes atteintes de sclérose en plaques. À plus long terme, le gain ne serait probablement pas significatif sur le plan clinique.",
+ "paragraphes": [
+  "La fatigue est un symptôme fréquent et handicapant de la sclérose en plaques. Les thérapies cognitives et comportementales, ou TCC, font partie des approches non médicamenteuses utilisées pour y faire face. Pour mesurer leurs effets et leur sécurité, des chercheurs ont réuni 22 essais randomisés, soit 2 787 participants, publiés jusqu'en septembre 2026. Parmi eux, 20 essais ont servi à comparer les TCC à un groupe témoin.",
+  "À court terme, les TCC pourraient réduire la fatigue, avec une différence moyenne standardisée de -0,54, mais le niveau de certitude est jugé très faible. À long terme, la baisse est plus petite, de -0,22. Les auteurs, qui accordent ici une confiance modérée aux données, estiment qu'elle n'est probablement pas assez importante pour changer réellement les choses sur le plan clinique.",
+  "Du côté de la sécurité, les essais ne montrent pas de différence claire dans le nombre d'effets indésirables. Il n'y aurait peut-être pas non plus de différence nette pour la qualité de vie. Sur ces deux points, les preuves restent très incertaines. Les auteurs concluent à un possible bénéfice de courte durée, qui demande encore à être confirmé."
+ ],
+ "a_retenir": [
+  "Les TCC pourraient réduire la fatigue à court terme, avec une certitude très faible.",
+  "À long terme, la réduction observée n'est probablement pas cliniquement importante.",
+  "Les effets sur la qualité de vie et la sécurité restent incertains."
+ ],
+ "limites": "La plupart des essais présentent un risque élevé de biais. Le niveau de certitude est très faible pour tous les résultats, sauf pour la fatigue à long terme, où il est modéré.",
+ "ajoute_le": "2027-01-01"
+}

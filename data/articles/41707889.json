@@ -1,0 +1,40 @@
+{
+ "pmid": "41707889",
+ "titre_original": "The Effects of Psychological Treatment of Maternal Depression on Children and Parental Functioning: A Meta-analysis",
+ "revue": "J Am Acad Child Adolesc Psychiatry",
+ "revue_complete": "Journal of the American Academy of Child and Adolescent Psychiatry",
+ "auteurs": [
+  "Cuijpers P",
+  "Stikkelbroek Y",
+  "Holt C",
+  "Hirschler Y",
+  "Miguel C",
+  "Harrer M",
+  "Karyotaki E",
+  "van Straten A",
+  "Milgrom J"
+ ],
+ "types": [
+  "Journal Article"
+ ],
+ "langue": "eng",
+ "date_pubmed": "2026-02-18",
+ "doi": "10.1016/j.jaac.2026.02.005",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/41707889/",
+ "rubrique": "psychotherapies",
+ "type_etude": "Méta-analyse",
+ "titre": "Soigner la dépression des mères aurait aussi de petits bénéfices pour leurs enfants",
+ "chapo": "Les traitements psychologiques de la dépression maternelle ne profitent probablement pas qu'aux mères. Une méta-analyse de 47 essais relève aussi des effets modestes sur la santé mentale des enfants et sur la relation avec eux.",
+ "paragraphes": [
+  "Les traitements psychologiques sont reconnus comme efficaces contre la dépression maternelle. On savait moins si leurs bénéfices s'étendaient aux enfants. Des chercheurs ont donc regroupé 47 essais randomisés menés auprès de femmes enceintes et de mères souffrant de dépression, soit 7 745 participants. Ils ont examiné le fonctionnement parental et les tensions conjugales, les interactions entre mère et enfant, ainsi que le développement, la santé mentale et la croissance des enfants.",
+  "Les traitements avaient un effet modéré sur la dépression des mères. Des effets significatifs, mais plus petits, apparaissent aussi sur le fonctionnement parental et les tensions conjugales, sur les interactions entre mère et enfant, et sur la santé mentale des enfants. Aucun effet significatif n'a été observé sur le développement, la taille et le poids des enfants, peut-être parce que les données étaient trop peu nombreuses pour le détecter.",
+  "Les vérifications complémentaires donnent des résultats partagés : certains effets principaux ne sont pas confirmés, tandis que d'autres, comme ceux sur le développement ou la croissance, deviennent significatifs. Les auteurs concluent à des effets probables, petits mais significatifs. Ils y voient une raison de plus de rendre ces traitements accessibles aux femmes enceintes et aux mères touchées par la dépression."
+ ],
+ "a_retenir": [
+  "Les traitements psychologiques ont un effet modéré sur la dépression des mères.",
+  "De petits effets sont probables sur la relation mère-enfant et la santé mentale des enfants.",
+  "Aucun effet net n'apparaît sur le développement, la taille ou le poids des enfants."
+ ],
+ "limites": "Les résultats diffèrent beaucoup d'un essai à l'autre dans la plupart des analyses. Certains résultats principaux ne se maintiennent pas dans les analyses de vérification.",
+ "ajoute_le": "2027-01-01"
+}

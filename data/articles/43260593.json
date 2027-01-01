@@ -1,0 +1,39 @@
+{
+ "pmid": "43260593",
+ "titre_original": "Moderating factors on the efficiency of behavioral interventions to prevent suicide in prisons. A systematic review and meta-analysis",
+ "revue": "Int J Clin Health Psychol",
+ "revue_complete": "International journal of clinical and health psychology : IJCHP",
+ "auteurs": [
+  "Pedrola-Pons A",
+  "Ayad-Ahmed W",
+  "Pemau A",
+  "Suárez-Soto E",
+  "de Rojas ECS",
+  "Del Prado Galvañ ÍM",
+  "Elices M",
+  "de la Torre-Luque A"
+ ],
+ "types": [
+  "Journal Article"
+ ],
+ "langue": "eng",
+ "date_pubmed": "2026-12-31",
+ "doi": "10.1016/j.ijchp.2026.100751",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/43260593/",
+ "rubrique": "psychocriminologie",
+ "type_etude": "Méta-analyse",
+ "titre": "Prévention du suicide en prison : les interventions en groupe semblent les plus efficaces",
+ "chapo": "Une méta-analyse de 14 études conclut que les interventions comportementales réduisent le risque suicidaire en détention. L'effet moyen est toutefois variable d'une étude à l'autre.",
+ "paragraphes": [
+  "Des programmes de prévention existent en prison, mais on sait encore mal lesquels fonctionnent le mieux, et pour qui. Pour avancer sur ce point, des chercheurs ont passé en revue les études parues entre 1990 et 2026 sur le suicide, les idées suicidaires et l'automutilation en détention. Sur 19 397 articles repérés au départ, 14 études ont été retenues, soit 23 536 personnes détenues. Les interventions comprenaient notamment des thérapies cognitives et comportementales et des thérapies dites de troisième génération.",
+  "Dans l'ensemble, ces interventions sont associées à une réduction du risque suicidaire. L'effet moyen est statistiquement significatif, mais son estimation reste imprécise : la borne basse de sa marge d'incertitude est proche de zéro. Les résultats varient aussi beaucoup entre les études, ce qui a conduit les auteurs à chercher ce qui pouvait expliquer ces écarts.",
+  "Deux éléments ressortent. L'effet apparaît plus marqué sur les décès par suicide que sur l'ensemble des critères étudiés, et les interventions menées en groupe obtiennent de meilleures réductions. Les auteurs jugent que les formats collectifs de psychoéducation, qui consistent à informer et à outiller les participants, semblent avoir le plus d'impact. Ils demandent davantage de données sur le contexte carcéral et sur les relations entre le personnel et les personnes détenues."
+ ],
+ "a_retenir": [
+  "L'analyse réunit 14 études et 23 536 personnes détenues.",
+  "Les interventions comportementales sont associées à une baisse du risque suicidaire en prison.",
+  "Les formats de groupe obtiennent les réductions les plus importantes."
+ ],
+ "limites": "Les résultats diffèrent fortement d'une étude à l'autre et l'effet moyen est estimé avec une large incertitude. Les auteurs soulignent le manque de données sur le contexte carcéral et les relations avec le personnel.",
+ "ajoute_le": "2027-01-01"
+}

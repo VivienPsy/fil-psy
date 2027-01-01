@@ -1,0 +1,40 @@
+{
+ "pmid": "42224908",
+ "titre_original": "Emotion regulation interventions for autistic children and adolescents: A panoramic comparison through systematic review and network meta-analysis",
+ "revue": "Clin Psychol Rev",
+ "revue_complete": "Clinical psychology review",
+ "auteurs": [
+  "Li D",
+  "Huang Y",
+  "Liu Y",
+  "Sun F",
+  "Zhao T",
+  "Yin H"
+ ],
+ "types": [
+  "Journal Article",
+  "Systematic Review",
+  "Network Meta-Analysis",
+  "Research Support, Non-U.S. Gov't"
+ ],
+ "langue": "eng",
+ "date_pubmed": "2026-06-01",
+ "doi": "10.1016/j.cpr.2026.102764",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/42224908/",
+ "rubrique": "emotions",
+ "type_etude": "Méta-analyse en réseau",
+ "titre": "Autisme : des outils numériques en tête des aides à la régulation des émotions",
+ "chapo": "Une synthèse de plusieurs dizaines d'études compare les interventions non médicamenteuses destinées à aider les jeunes autistes à réguler leurs émotions. Celles qui s'appuient sur la technologie arrivent en tête, mais le classement dépend du contexte.",
+ "paragraphes": [
+  "Les enfants et adolescents autistes ont souvent du mal à réguler leurs émotions, et il est difficile de savoir quelle aide est la plus efficace. Des chercheurs ont rassemblé plusieurs dizaines d'études, soit 1 895 participants de moins de 18 ans en moyenne. Ils ont utilisé une méta-analyse en réseau, une méthode qui permet de classer plusieurs interventions entre elles, même si elles n'ont pas toutes été comparées directement. Ce classement repose sur 32 de ces études.",
+  "Les interventions qui s'appuient sur la technologie arrivent en première position, avec une taille d'effet de 0,90. Elles sont suivies de près par la thérapie par le dessin, à 0,88, puis par le floortime, à 0,81. Les thérapies cognitives et comportementales, ou TCC, montrent un effet modéré, de 0,52.",
+  "Ce classement n'est pas fixe : il varie selon la durée de l'intervention, le lieu, la personne qui évalue les progrès et l'âge des jeunes. Dans leur conclusion, les auteurs mettent en avant les interventions technologiques et les TCC, qu'ils jugent les plus efficaces dans l'ensemble. Ils défendent une approche personnalisée et progressive plutôt qu'une solution unique."
+ ],
+ "a_retenir": [
+  "La synthèse porte sur 1 895 jeunes autistes, et le classement repose sur 32 études.",
+  "Les interventions appuyées sur la technologie arrivent en tête du classement.",
+  "L'ordre change selon l'âge, la durée, le lieu et la personne qui évalue."
+ ],
+ "limites": "Les auteurs précisent que l'efficacité dépend du contexte. Dans une méta-analyse en réseau, une partie des comparaisons est indirecte, et les écarts entre les premières places sont ici faibles.",
+ "ajoute_le": "2027-01-01"
+}
