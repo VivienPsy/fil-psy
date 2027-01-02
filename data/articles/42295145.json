@@ -1,0 +1,42 @@
+{
+ "pmid": "42295145",
+ "titre_original": "Ultra-brief psychological treatment for adults with depression or anxiety symptoms: a systematic review and meta-analysis",
+ "revue": "Cogn Behav Ther",
+ "revue_complete": "Cognitive behaviour therapy",
+ "auteurs": [
+  "Bisby MA",
+  "Fisher A",
+  "Jervis N",
+  "Gandy M",
+  "Chandra SS",
+  "Heriseanu AI",
+  "Hathway T",
+  "Correa AB",
+  "Titov N",
+  "Dear BF"
+ ],
+ "types": [
+  "Journal Article",
+  "Review"
+ ],
+ "langue": "eng",
+ "date_pubmed": "2026-06-15",
+ "doi": "10.1080/16506073.2026.2689743",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/42295145/",
+ "rubrique": "psychotherapies",
+ "type_etude": "méta-analyse",
+ "titre": "Dépression et anxiété : des thérapies ultra-brèves montrent des effets petits à modérés",
+ "chapo": "Une synthèse de 34 études suggère que des traitements psychologiques très courts sont bien acceptés et s'accompagnent d'une baisse des symptômes dépressifs et anxieux. Des essais plus vastes restent nécessaires.",
+ "paragraphes": [
+  "La plupart des adultes qui présentent des symptômes de dépression ou d'anxiété ne reçoivent pas de traitement psychologique. Des formats ultra-brefs, limités dans le temps et potentiellement moins coûteux, pourraient leur offrir une option. Pour en juger l'intérêt, des chercheurs ont passé en revue les essais cliniques disponibles jusqu'en avril 2025. Ils en ont retenu 34, réunissant 3 679 participants.",
+  "Ces traitements semblent bien acceptés : 91 % des personnes les ont commencés et 96 % les ont menés à terme. À la fin du traitement, la baisse des symptômes par rapport aux groupes de comparaison était petite à modérée pour la dépression, et modérée pour l'anxiété.",
+  "Les progrès constatés chez les personnes traitées paraissent se maintenir lors du suivi. Les résultats variaient toutefois beaucoup d'une étude à l'autre, et les groupes de comparaison comme les durées de suivi étaient très différents. Les auteurs concluent à des traitements acceptables, associés à des améliorations significatives, et demandent des essais plus grands avec un suivi plus long."
+ ],
+ "a_retenir": [
+  "Les traitements ultra-brefs sont souvent acceptés et menés à terme.",
+  "Leur effet est petit à modéré sur la dépression, modéré sur l'anxiété.",
+  "Les résultats varient beaucoup selon les études."
+ ],
+ "limites": "Les études réunies sont très hétérogènes, avec des groupes de comparaison et des durées de suivi variables. Les auteurs estiment que des essais plus grands et un suivi plus long sont nécessaires.",
+ "ajoute_le": "2027-01-02"
+}

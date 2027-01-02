@@ -1,0 +1,38 @@
+{
+ "pmid": "42585724",
+ "titre_original": "Emotion regulation and insomnia as candidate processes of change in a digital mental health intervention",
+ "revue": "Behav Res Ther",
+ "revue_complete": "Behaviour research and therapy",
+ "auteurs": [
+  "Theurel A",
+  "Martinie MA",
+  "Fournier A",
+  "Witt A",
+  "Millot I",
+  "Shankland R"
+ ],
+ "types": [
+  "Journal Article",
+  "Randomized Controlled Trial"
+ ],
+ "langue": "eng",
+ "date_pubmed": "2026-08-12",
+ "doi": "10.1016/j.brat.2026.105123",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/42585724/",
+ "rubrique": "emotions",
+ "type_etude": "essai randomisé, analyse de médiation",
+ "titre": "Étudiants : émotions et sommeil, deux pistes pour comprendre l'effet d'un programme en ligne",
+ "chapo": "Dans un essai mené auprès d'étudiants français, le programme numérique ETUCARE est associé à une meilleure régulation des émotions et à moins d'insomnie. Ces deux changements vont de pair avec une détresse plus faible.",
+ "paragraphes": [
+  "Les programmes numériques de santé mentale peuvent améliorer le bien-être, mais on sait mal par quels processus. Des chercheurs ont étudié deux candidats : la régulation des émotions, c'est-à-dire la façon de gérer ce que l'on ressent, et l'insomnie. Leurs données viennent d'un essai randomisé du programme ETUCARE, d'une durée de huit semaines. Il comptait 1 064 étudiants, répartis entre une version en ligne, une version hybride et un groupe de comparaison.",
+  "Les étudiants affectés au programme présentaient une meilleure régulation des émotions et moins d'insomnie. Ces deux améliorations étaient elles-mêmes associées à moins de détresse et à plus de bien-être. Réunies, elles rendaient compte de 33,6 % de l'association totale entre le programme et la détresse.",
+  "Les résultats restaient très proches lorsque l'analyse se limitait aux participants ayant suivi au moins 70 % du programme. Les auteurs y voient des processus communs à plusieurs dimensions de la santé mentale, sans pouvoir affirmer qu'il s'agit de mécanismes de cause à effet. Ils appellent à de nouvelles expériences pour préciser l'ordre des changements et repérer les éléments les plus actifs du programme."
+ ],
+ "a_retenir": [
+  "Le programme est associé à une meilleure régulation des émotions et à moins d'insomnie.",
+  "Ces deux changements rendent compte de 33,6 % de l'association avec la détresse.",
+  "L'étude n'établit pas de mécanisme causal."
+ ],
+ "limites": "Les auteurs précisent que leurs résultats ne démontrent ni mécanisme causal ni ordre dans le temps entre les changements observés. Les composantes les plus actives du programme restent à identifier.",
+ "ajoute_le": "2027-01-02"
+}

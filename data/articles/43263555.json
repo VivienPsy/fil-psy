@@ -1,0 +1,45 @@
+{
+ "pmid": "43263555",
+ "titre_original": "A Randomized Controlled Trial of Cognitive Behavioral Therapy for Trauma and Self-Care (CBT-TSC) to Improve Sexual Health and Trauma Symptoms Among Men Who Have Sex With Men With a History of Childhood Sexual Abuse",
+ "revue": "Behav Ther",
+ "revue_complete": "Behavior therapy",
+ "auteurs": [
+  "O'Cleirigh C",
+  "Ironson G",
+  "Biello K",
+  "Boroughs MS",
+  "Goshe B",
+  "Valentine SE",
+  "Fitch C",
+  "McKetchnie SM",
+  "Batchelder AW",
+  "Shipherd JC",
+  "Taylor SW",
+  "Dale SK",
+  "Safren SA"
+ ],
+ "types": [
+  "Journal Article",
+  "Randomized Controlled Trial"
+ ],
+ "langue": "eng",
+ "date_pubmed": "2026-12-31",
+ "doi": "10.1016/j.beth.2026.09.005",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/43263555/",
+ "rubrique": "psychotherapies",
+ "type_etude": "essai randomisé",
+ "titre": "Abus sexuels dans l'enfance : une TCC ciblée allège davantage les symptômes traumatiques",
+ "chapo": "Chez des hommes ayant des rapports sexuels avec des hommes et abusés sexuellement dans l'enfance, une thérapie centrée sur le traumatisme a fait mieux qu'un soutien psychologique sur les symptômes traumatiques. Les rapports à risque ont reculé autant dans les deux groupes.",
+ "paragraphes": [
+  "Les auteurs voulaient savoir si une thérapie cognitive et comportementale (TCC) adaptée pouvait aider des hommes ayant subi des abus sexuels dans l'enfance, à la fois sur leur traumatisme et sur leur santé sexuelle. Ils ont réparti au hasard 190 participants sans VIH, ayant eu récemment des rapports sans préservatif. Les uns ont suivi cette TCC, les autres une psychothérapie d'information et de soutien. Les deux programmes intégraient un conseil et un dépistage du VIH.",
+  "Après 3 mois, la fréquence des symptômes traumatiques avait diminué dans les deux groupes, mais significativement plus avec la TCC. L'écart était plus marqué chez les participants qui avaient au départ un diagnostic de trouble de stress post-traumatique. Dans le groupe TCC, l'amélioration obtenue s'est maintenue entre 3 et 12 mois.",
+  "Les rapports sans préservatif, calculés en tenant compte de la prise d'un traitement préventif contre le VIH (PrEP), ont eux aussi diminué dans les deux groupes, et cette baisse s'est poursuivie au fil du suivi. Aucune différence significative n'est apparue entre les deux approches à 3 mois. Pour les auteurs, associer conseil en santé sexuelle et prise en charge des abus subis est une piste efficace dans cette population."
+ ],
+ "a_retenir": [
+  "La TCC ciblée a davantage réduit les symptômes traumatiques à 3 mois que le soutien psychologique.",
+  "Le bénéfice était plus fort en cas de stress post-traumatique au départ.",
+  "Les rapports à risque ont diminué dans les deux groupes, sans différence significative entre eux."
+ ],
+ "limites": "Le résumé ne précise pas de limites. Les données reposent sur les déclarations des participants et, sans groupe non suivi, l'essai ne permet pas de dire quelle part de la baisse commune aux deux groupes revient aux programmes.",
+ "ajoute_le": "2027-01-02"
+}

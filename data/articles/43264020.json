@@ -1,0 +1,35 @@
+{
+ "pmid": "43264020",
+ "titre_original": "Effects of exercise interventions on depressive symptoms in older adults with cognitive impairment: a systematic review and meta-analysis of session duration and weekly frequency",
+ "revue": "Front Psychol",
+ "revue_complete": "Frontiers in psychology",
+ "auteurs": [
+  "Li K",
+  "You Y",
+  "Fan Y"
+ ],
+ "types": [
+  "Journal Article",
+  "Systematic Review"
+ ],
+ "langue": "eng",
+ "date_pubmed": "2027-01-01",
+ "doi": "10.3389/fpsyg.2026.1998990",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/43264020/",
+ "rubrique": "neuropsychologie",
+ "type_etude": "méta-analyse",
+ "titre": "Troubles cognitifs : l'exercice physique atténue les symptômes dépressifs des personnes âgées",
+ "chapo": "Une synthèse de 17 essais randomisés conclut à une baisse des symptômes dépressifs chez des personnes âgées vivant avec un trouble cognitif léger ou une démence. La dose idéale d'exercice reste à préciser.",
+ "paragraphes": [
+  "Chez les personnes âgées, la dépression s'accompagne souvent de troubles cognitifs, c'est-à-dire de difficultés touchant par exemple la mémoire ou l'attention. Les auteurs ont cherché à savoir si l'activité physique pouvait agir sur les symptômes dépressifs dans ce cas précis. Ils ont rassemblé les essais randomisés publiés jusqu'au 8 mars 2026 dans trois bases de données, soit 17 essais et 1 113 participants.",
+  "Dans l'ensemble, les programmes d'exercice ont réduit significativement les symptômes dépressifs. Le bénéfice apparaît aussi bien chez les personnes ayant un trouble cognitif léger que chez celles atteintes de démence. Il est observé pour les programmes de 12 semaines ou moins comme pour les plus longs, sans différence significative entre les deux.",
+  "Avec au moins trois séances par semaine, l'amélioration est significative. Avec moins de trois séances, elle ne l'est pas. Les auteurs appellent toutefois à la prudence : les écarts entre sous-groupes ne sont pas statistiquement significatifs. Ces indications sur la fréquence et la durée ne sont donc que préliminaires et ne permettent pas de fixer un programme idéal."
+ ],
+ "a_retenir": [
+  "L'exercice physique a réduit les symptômes dépressifs dans une synthèse de 17 essais randomisés.",
+  "Le bénéfice concerne le trouble cognitif léger comme la démence.",
+  "Le rythme et la durée les plus utiles ne sont pas établis."
+ ],
+ "limites": "Les différences entre sous-groupes ne sont pas significatives, ce qui rend les repères de dose préliminaires. Le résumé présente aussi des informations discordantes sur la durée des séances, que nous ne détaillons donc pas.",
+ "ajoute_le": "2027-01-02"
+}

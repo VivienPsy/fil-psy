@@ -1,0 +1,34 @@
+{
+ "pmid": "43264425",
+ "titre_original": "The Associations of Socioeconomic Position and Leukocytes With Major Depressive Disorder",
+ "revue": "Depress Anxiety",
+ "revue_complete": "Depression and anxiety",
+ "auteurs": [
+  "Geraets AFJ",
+  "Heneka MT",
+  "Leist A"
+ ],
+ "types": [
+  "Journal Article"
+ ],
+ "langue": "eng",
+ "date_pubmed": "2027-01-01",
+ "doi": "10.1155/da/5573486",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/43264425/",
+ "rubrique": "sante-mentale",
+ "type_etude": "étude de cohorte",
+ "titre": "Dépression : un net gradient social, que l'inflammation n'explique qu'en petite partie",
+ "chapo": "Dans une cohorte de 115 623 personnes, un faible niveau d'études est associé à davantage de dépression. L'inflammation rendrait compte de 6,2 % de l'écart social observé pour la dépression persistante.",
+ "paragraphes": [
+  "Pourquoi la dépression est-elle plus fréquente chez les personnes socialement défavorisées ? Une hypothèse met en cause une inflammation plus élevée dans l'organisme. Pour l'examiner, des chercheurs ont utilisé les données de 115 623 personnes de la cohorte Lifelines, âgées en moyenne de 45,8 ans. La position sociale était définie par le niveau d'études, l'inflammation par le nombre de globules blancs dans le sang. La dépression a été évaluée par entretien lors de trois visites, entre 2006 et 2023.",
+  "Une position sociale basse était associée à la dépression présente au moment de l'évaluation, et plus encore à la dépression persistante, avec des rapports de cotes de 3,97 et 4,48. Cet indicateur compare la fréquence d'un trouble entre deux groupes : au-dessus de 1, le trouble est plus fréquent. Un nombre plus élevé de globules blancs était lui aussi associé à ces deux formes de dépression, mais plus faiblement.",
+  "L'inflammation expliquait statistiquement 6,2 % des différences sociales dans la dépression persistante. Chez les hommes dépressifs, une position sociale basse était également liée à davantage de symptômes corporels. En revanche, les chercheurs n'ont pas trouvé de lien entre les globules blancs et un type particulier de symptômes dépressifs."
+ ],
+ "a_retenir": [
+  "Un faible niveau d'études est associé à une dépression plus fréquente, surtout persistante.",
+  "Un taux plus élevé de globules blancs est aussi associé à la dépression.",
+  "L'inflammation ne rend compte que d'une petite part des écarts sociaux."
+ ],
+ "limites": "Le résumé ne précise pas de limites. Il s'agit d'une étude d'observation : elle décrit des associations et ne suffit pas à prouver que le niveau d'études ou l'inflammation provoquent la dépression.",
+ "ajoute_le": "2027-01-02"
+}
